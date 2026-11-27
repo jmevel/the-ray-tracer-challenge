@@ -12,7 +12,7 @@ fn value_is_integer(
 ) {
     let color_1 = world.get_color(&color_1);
     let color_2 = world.get_color(&color_2);
-    let pattern = StripePattern::new(color_1.clone(), color_2.clone());
+    let pattern = StripePattern::new(*color_1, *color_2);
     world.add_pattern(pattern_name, pattern);
 }
 

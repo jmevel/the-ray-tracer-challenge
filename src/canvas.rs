@@ -40,7 +40,7 @@ impl Canvas {
         self.pixels.entry((x, y)).and_modify(|p| *p = color);
     }
     pub fn write_all_pixels(&mut self, color: Color) {
-        self.pixels.values_mut().for_each(|p| *p = color.clone());
+        self.pixels.values_mut().for_each(|p| *p = color);
     }
     pub fn convert_to_ppm(&self) -> String {
         let header = format!(

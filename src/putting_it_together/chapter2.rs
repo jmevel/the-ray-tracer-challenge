@@ -52,6 +52,6 @@ impl Environment {
 
 fn tick(environment: &Environment, projectile: &Projectile) -> Projectile {
     let position = &projectile.position + &projectile.velocity;
-    let velocity = &(&projectile.velocity + &environment.gravity) + &environment.wind;
+    let velocity = (projectile.velocity + environment.gravity) + environment.wind;
     Projectile::new(position, velocity)
 }

@@ -83,16 +83,16 @@ fn show_sphere_shadow_on_a_wall(transformation: Option<Matrix<4, 4>>, file_name:
             let position = Point::new_point(world_x, world_y, wall_z);
 
             let direction = position - ray_origin;
-            let ray = Ray::new(ray_origin.clone(), direction.normalize().clone());
+            let ray = Ray::new(ray_origin, direction.normalize());
 
             let intersections = shape.intersect(&ray);
 
             match intersections {
                 Ok(intersections) => {
-                    if let Some(intersections) = intersections {
-                        if let Some(_) = intersections.hit() {
-                            canvas.write_pixel(x, y, color);
-                        }
+                    if let Some(intersections) = intersections
+                        && intersections.hit().is_some()
+                    {
+                        canvas.write_pixel(x, y, color);
                     }
                 }
                 Err(e) => eprintln!("{e}"),

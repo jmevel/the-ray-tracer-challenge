@@ -19,12 +19,12 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Debug for Matrix<ROW_COUNT,
 impl<const ROW_COUNT: usize, const COL_COUNT: usize> fmt::Display for Matrix<ROW_COUNT, COL_COUNT> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         _ = writeln!(f, "Matrix:");
-        for row in 0..ROW_COUNT {
-            for col in 0..COL_COUNT {
-                _ = write!(f, "| {:<18}", &self.data[col][row]);
-            }
+        (0..ROW_COUNT).for_each(|row| {
+            (0..COL_COUNT).for_each(|col| {
+                _ = write!(f, "| {:<18}", self.data[col][row]);
+            });
             _ = writeln!(f, "|");
-        }
+        });
         Ok(())
     }
 }
@@ -32,26 +32,26 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> fmt::Display for Matrix<ROW
 impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT> {
     pub fn identity_matrix() -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut data: [[f32; COL_COUNT]; ROW_COUNT] = [[0.0; COL_COUNT]; ROW_COUNT];
-        for i in 0..ROW_COUNT {
+        (0..ROW_COUNT).for_each(|i| {
             data[i][i] = 1.0;
-        }
+        });
 
         Matrix { data }
     }
 
     pub fn new_translation(x: f32, y: f32, z: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut result = Matrix::identity_matrix();
-        result.data[0][3] = result.data[0][3] + x;
-        result.data[1][3] = result.data[1][3] + y;
-        result.data[2][3] = result.data[2][3] + z;
+        result.data[0][3] += x;
+        result.data[1][3] += y;
+        result.data[2][3] += z;
         result
     }
 
     pub fn new_scaling(x: f32, y: f32, z: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut result = Matrix::identity_matrix();
-        result.data[0][0] = result.data[0][0] * x;
-        result.data[1][1] = result.data[1][1] * y;
-        result.data[2][2] = result.data[2][2] * z;
+        result.data[0][0] *= x;
+        result.data[1][1] *= y;
+        result.data[2][2] *= z;
         result
     }
 
@@ -101,10 +101,10 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
     }
 
     pub fn transpose(&self) -> Matrix<ROW_COUNT, COL_COUNT> {
-        let mut data = self.data.clone();
-        for idx in 0..ROW_COUNT {
+        let mut data = self.data;
+        (0..ROW_COUNT).for_each(|idx| {
             data[idx] = self.get_column(idx);
-        }
+        });
 
         Matrix { data }
     }
@@ -292,6 +292,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> PartialEq for Matrix<ROW_CO
 impl<const ROW_COUNT: usize, const COL_COUNT: usize> Mul for Matrix<ROW_COUNT, COL_COUNT> {
     type Output = Matrix<ROW_COUNT, COL_COUNT>;
 
+    #[allow(clippy::op_ref)]
     fn mul(self, rhs: Matrix<ROW_COUNT, COL_COUNT>) -> Self::Output {
         &self * &rhs
     }

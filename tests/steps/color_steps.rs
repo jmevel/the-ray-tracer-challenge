@@ -9,6 +9,7 @@ use crate::steps::{
 };
 
 #[when(expr = "{word} ← lighting\\({word}, {word}, {word}, {word}, {word}, {word})")]
+#[allow(clippy::too_many_arguments)]
 fn color_is_lighting(
     world: &mut RayTracerWorld,
     lighting_name: String,
@@ -41,6 +42,7 @@ fn color_is_lighting(
 #[when(
     regex = r"^(\w+) ← lighting\((\w+), (\w+), point\(([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?)\), (\w+), (\w+), (true|false)\)$"
 )]
+#[allow(clippy::too_many_arguments)]
 fn color_is_lighting2(
     world: &mut RayTracerWorld,
     color_name: String,
@@ -125,12 +127,11 @@ fn color_equals_shape_material_color(world: &mut RayTracerWorld, color: String, 
         ElementType::Shape(shape) => shape,
         ElementType::SceneWorldObjectReference((parent_name, uuid)) => {
             let scene_world = world.get_world(parent_name);
-            let shape = scene_world
+            scene_world
                 .elements
                 .iter()
                 .find(|shape| shape.id() == uuid)
-                .expect("Sphere not found");
-            shape
+                .expect("Sphere not found")
         }
         _ => panic!("Not implemented"),
     };

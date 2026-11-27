@@ -6,6 +6,7 @@ use crate::steps::ray_tracer_world::RayTracerWorld;
 #[given(
     expr = "{word} ← ray\\(point\\({float}, {float}, {float}), vector\\({float}, {float}, {float}))"
 )]
+#[allow(clippy::too_many_arguments)]
 fn ray_is_point_and_vector(
     world: &mut RayTracerWorld,
     ray_name: String,
@@ -31,7 +32,7 @@ fn ray_is_origin_and_direction(
 ) {
     let origin = world.get_point(&origin);
     let direction = world.get_vector(&direction);
-    let ray = Ray::new(origin.clone(), direction.clone());
+    let ray = Ray::new(*origin, *direction);
     world.add_ray(ray_name, ray);
 }
 

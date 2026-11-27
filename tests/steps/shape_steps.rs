@@ -46,7 +46,7 @@ fn set_transform_sphere_transformation(
     shape: String,
     transformation: String,
 ) {
-    let transformation = world.get_matrix4x4(&transformation).clone();
+    let transformation = *world.get_matrix4x4(&transformation);
     let shape = world.get_mut_shape(&shape);
     shape.set_transform(transformation);
 }
@@ -85,7 +85,8 @@ fn normal_is_normal_at(
 #[when(
     expr = "{word} ← normal_at\\({word}, point\\(√{float}\\/{float}, √{float}\\/{float}, √{float}\\/{float}))"
 )]
-fn n_normal_at_point2(
+#[allow(clippy::too_many_arguments)]
+fn normal_is_normal_at2(
     world: &mut RayTracerWorld,
     normal_name: String,
     sphere: String,
@@ -105,7 +106,8 @@ fn n_normal_at_point2(
 #[when(
     expr = "{word} ← normal_at\\({word}, point\\({float}, √{float}\\/{float}, -√{float}\\/{float}))"
 )]
-fn n_normal_at_point3(
+#[allow(clippy::too_many_arguments)]
+fn normal_is_normal_at3(
     world: &mut RayTracerWorld,
     normal_name: String,
     shape: String,
@@ -123,12 +125,12 @@ fn n_normal_at_point3(
 #[when(expr = "{word} ← {word}.material")]
 fn material_is_sphere_material(world: &mut RayTracerWorld, material_name: String, sphere: String) {
     let sphere = world.get_shape(&sphere);
-    world.add_material(material_name, sphere.material().clone());
+    world.add_material(material_name, *sphere.material());
 }
 
 #[when(expr = "{word}.material ← {word}")]
 fn material_of_sphere_is(world: &mut RayTracerWorld, sphere: String, material: String) {
-    let material = world.get_material(&material).clone();
+    let material = *world.get_material(&material);
     let Shape::Sphere(sphere) = world.get_mut_shape(&sphere) else {
         panic!("{sphere} is not a sphere")
     };

@@ -104,6 +104,7 @@ impl Add for &Vector {
     }
 }
 
+#[allow(clippy::op_ref)]
 impl Add for Vector {
     type Output = Vector;
 

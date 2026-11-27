@@ -17,7 +17,7 @@ impl World {
         }
     }
 
-    pub fn elements<'a>(&'a self) -> Vec<&'a Shape> {
+    pub fn elements(&self) -> Vec<&Shape> {
         self.elements.iter().collect()
     }
 
@@ -32,20 +32,20 @@ impl World {
             .flat_map(|inter| inter.0)
             .collect::<Vec<Intersection>>();
 
-        intersections.sort_by(|a, b| a.t().partial_cmp(&b.t()).unwrap());
+        intersections.sort_by(|a, b| a.t().partial_cmp(b.t()).unwrap());
         if intersections.is_empty() {
             return Ok(None);
         }
 
-        Ok(Some(Intersections { 0: intersections }))
+        Ok(Some(Intersections(intersections)))
     }
 
     pub fn color_at(&self, ray: &Ray) -> Result<Color, String> {
-        if let Some(intersections) = self.intersect(ray)? {
-            if let Some(hit) = intersections.hit() {
-                let computations = Computations::from_intersection_and_ray(hit, ray);
-                return Ok(self.shade_hit(&computations?));
-            }
+        if let Some(intersections) = self.intersect(ray)?
+            && let Some(hit) = intersections.hit()
+        {
+            let computations = Computations::from_intersection_and_ray(hit, ray);
+            return Ok(self.shade_hit(&computations?));
         }
         Ok(Color::black())
     }
@@ -77,18 +77,12 @@ impl World {
         let distance = v.magnitude();
         let direction = v.normalize();
 
-        let ray = Ray::new(point.clone(), direction);
+        let ray = Ray::new(*point, direction);
         let intersections = self.intersect(&ray).unwrap();
 
         match intersections {
             Some(intersections) => match intersections.hit() {
-                Some(hit) => {
-                    if hit.t() < &distance {
-                        true
-                    } else {
-                        false
-                    }
-                }
+                Some(hit) => hit.t() < &distance,
                 None => false,
             },
             None => false,

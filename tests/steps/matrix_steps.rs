@@ -215,9 +215,9 @@ fn matrix_equals_identity_matrix(world: &mut RayTracerWorld, matrix: String) {
 #[then(expr = "determinant\\({word}) = {int}")]
 fn determinant_equals(world: &mut RayTracerWorld, matrix: String, determinant: f32) {
     match world.get_element(&matrix) {
-        ElementType::Matrix2x2(matrix) => assert_eq!(matrix.determinant(), f32::from(determinant)),
-        ElementType::Matrix3x3(matrix) => assert_eq!(matrix.determinant(), f32::from(determinant)),
-        ElementType::Matrix4x4(matrix) => assert_eq!(matrix.determinant(), f32::from(determinant)),
+        ElementType::Matrix2x2(matrix) => assert_eq!(matrix.determinant(), determinant),
+        ElementType::Matrix3x3(matrix) => assert_eq!(matrix.determinant(), determinant),
+        ElementType::Matrix4x4(matrix) => assert_eq!(matrix.determinant(), determinant),
         _ => panic!("no matrix with given size"),
     }
 }
@@ -383,7 +383,7 @@ fn get_matrix<const ROW_COUNT: usize, const COL_COUNT: usize>(
 
 fn get_matrix_size(step: &Step) -> usize {
     let table = step.table.as_ref().unwrap();
-    table.rows.iter().count()
+    table.rows.len()
 }
 
 #[then(expr = "{word} = scaling\\({float}, {float}, {float})")]

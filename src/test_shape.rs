@@ -17,10 +17,7 @@ impl TestShape {
                 Some(transformation) => transformation,
                 None => Matrix::identity_matrix(),
             },
-            material: match material {
-                Some(material) => material,
-                None => Material::default(),
-            },
+            material: material.unwrap_or_default(),
         }
     }
 

@@ -19,6 +19,7 @@ impl StripePattern {
     }
 
     pub fn stripe_at(&self, point: &Point) -> &Color {
+        // floor() allows us to alternate stripes every integer unit instead of every point which gives us nice large stripes
         if point.x.floor() % 2.0 == 0.0 {
             return self.color_1();
         }

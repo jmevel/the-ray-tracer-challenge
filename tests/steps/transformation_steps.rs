@@ -43,6 +43,7 @@ fn rotation_z_is(world: &mut RayTracerWorld, rotation: String, denominator: f32)
 }
 
 #[given(expr = "{word} ← shearing\\({float}, {float}, {float}, {float}, {float}, {float})")]
+#[allow(clippy::too_many_arguments)]
 fn shearing_is(
     world: &mut RayTracerWorld,
     shearing: String,
@@ -91,6 +92,7 @@ fn transformation_multiplied_by_vector_equals_vector(
 }
 
 #[then(expr = "{word} * {word} = point\\({int}, √{int}\\/{int}, √{int}\\/{int})")]
+#[allow(clippy::too_many_arguments)]
 fn rotation_multiplied_by_point_equals_point(
     world: &mut RayTracerWorld,
     rotation: String,
@@ -109,6 +111,7 @@ fn rotation_multiplied_by_point_equals_point(
 }
 
 #[then(expr = "{word} * {word} = point\\(√{int}\\/{int}, {int}, √{int}\\/{int})")]
+#[allow(clippy::too_many_arguments)]
 fn rotation_multiplied_by_point_equals_point2(
     world: &mut RayTracerWorld,
     rotation: String,
@@ -119,7 +122,7 @@ fn rotation_multiplied_by_point_equals_point2(
     z_numerator: i32,
     z_denominator: i32,
 ) {
-    let x = f32::sqrt(x_numerator as f32) / x_denominator as f32;
+    let x = f32::sqrt(x_numerator) / x_denominator as f32;
     let z = f32::sqrt(z_numerator as f32) / z_denominator as f32;
     let expected = Point::new_point(x, y, z);
 
@@ -127,6 +130,7 @@ fn rotation_multiplied_by_point_equals_point2(
 }
 
 #[then(expr = "{word} * {word} = point\\(-√{int}\\/{int}, √{int}\\/{int}, {int})")]
+#[allow(clippy::too_many_arguments)]
 fn rotation_multiplied_by_point_equals_point3(
     world: &mut RayTracerWorld,
     rotation: String,
@@ -137,14 +141,15 @@ fn rotation_multiplied_by_point_equals_point3(
     y_denominator: i32,
     z: f32,
 ) {
-    let x = f32::sqrt(x_numerator as f32) / x_denominator as f32;
-    let y = f32::sqrt(y_numerator as f32) / y_denominator as f32;
+    let x = f32::sqrt(x_numerator) / x_denominator as f32;
+    let y = f32::sqrt(y_numerator) / y_denominator as f32;
     let expected = Point::new_point(-x, y, z);
 
     point_multiplied_by_transformation_equals_expected(world, point, rotation, expected);
 }
 
 #[then(expr = "{word} * {word} = point\\({int}, √{int}\\/{int}, -√{int}\\/{int})")]
+#[allow(clippy::too_many_arguments)]
 fn inverse_of_rotation_multiplied_by_point_equals_point(
     world: &mut RayTracerWorld,
     rotation: String,

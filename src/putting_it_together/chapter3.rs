@@ -17,7 +17,7 @@ pub fn putting_it_together() {
     };
 
     let inverse = matrix.invert().unwrap();
-    let matrix_multiplied_by_its_inverse = &matrix * &inverse;
+    let matrix_multiplied_by_its_inverse = matrix * inverse;
     assert_eq!(matrix_multiplied_by_its_inverse, identity_matrix);
     println!("A matrix multiplied by its inverse is equal to the identity matrix");
 

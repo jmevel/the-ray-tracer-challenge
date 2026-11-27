@@ -7,6 +7,7 @@ use crate::steps::ray_tracer_world::RayTracerWorld;
 #[given(
     regex = r"^(\w+) ← point_light\(point\(([+-]?\d+), ([+-]?\d+), ([+-]?\d+)\), color\(([+-]?\d+), ([+-]?\d+), ([+-]?\d+)\)\)$"
 )]
+#[allow(clippy::too_many_arguments)]
 fn point_light_is(
     world: &mut RayTracerWorld,
     point_light_name: String,
@@ -32,7 +33,7 @@ fn point_light_is_position_and_intensity(
 ) {
     let position = world.get_point(&position);
     let intensity = world.get_color(&intensity);
-    let point_light = PointLight::new(position.clone(), intensity.clone());
+    let point_light = PointLight::new(*position, *intensity);
     world.add_point_light(point_light_name, point_light);
 }
 

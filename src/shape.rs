@@ -12,16 +12,16 @@ pub enum Shape {
 impl Shape {
     pub fn id(&self) -> &Uuid {
         match self {
-            Self::Sphere(sphere) => &sphere.id(),
-            Self::Plane(plane) => &plane.id(),
+            Self::Sphere(sphere) => sphere.id(),
+            Self::Plane(plane) => plane.id(),
             Self::TestShape(test_shape) => test_shape.id(),
         }
     }
 
     pub fn transform(&self) -> &Matrix<4, 4> {
         match self {
-            Self::Sphere(sphere) => &sphere.transform(),
-            Self::Plane(plane) => &plane.transform(),
+            Self::Sphere(sphere) => sphere.transform(),
+            Self::Plane(plane) => plane.transform(),
             Self::TestShape(test_shape) => test_shape.transform(),
         }
     }

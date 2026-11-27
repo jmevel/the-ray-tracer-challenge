@@ -19,7 +19,7 @@ impl Ray {
     }
 
     pub fn position(&self, t: &f32) -> Point {
-        &self.origin + &(&self.direction * *t)
+        &self.origin + &(self.direction * *t)
     }
 
     pub fn transform(&self, transformation: &Matrix<4, 4>) -> Self {

@@ -21,10 +21,12 @@ pub fn putting_it_together() {
     // it means that 'half' describes the minimum and maximum x and y coordinates of the wall
     let half = wall_size / 2.0;
 
-    let mut material = Material::default();
-    material.color = Color::new_color(1.0, 0.2, 1.0); // purple
+    let material = Material {
+        color: Color::new_color(1.0, 0.2, 1.0), // purple
+        ..Default::default()
+    };
     let mut sphere = Sphere::new(None, None);
-    sphere.material = material.clone();
+    sphere.material = material;
 
     let light_positon = Point::new_point(-10.0, 10.0, -10.0);
     let light_color = Color::white();
@@ -43,27 +45,27 @@ pub fn putting_it_together() {
             // point on the wall that the ray will target
             let position = Point::new_point(world_x, world_y, wall_z);
             let direction = position - ray_origin;
-            let ray = Ray::new(ray_origin.clone(), direction.normalize().clone());
+            let ray = Ray::new(ray_origin, direction.normalize());
 
             match sphere.intersect(&ray) {
                 Ok(intersections) => {
-                    if let Some(intersections) = intersections {
-                        if let Some(hit) = intersections.hit() {
-                            let point = ray.position(hit.t());
-                            let normal = hit.shape().normal_at(&point);
-                            let eye = -ray.direction();
+                    if let Some(intersections) = intersections
+                        && let Some(hit) = intersections.hit()
+                    {
+                        let point = ray.position(hit.t());
+                        let normal = hit.shape().normal_at(&point);
+                        let eye = -ray.direction();
 
-                            let color = Color::lighting(
-                                sphere.material(),
-                                &light,
-                                &point,
-                                &eye,
-                                &normal.unwrap(),
-                                false,
-                            );
+                        let color = Color::lighting(
+                            sphere.material(),
+                            &light,
+                            &point,
+                            &eye,
+                            &normal.unwrap(),
+                            false,
+                        );
 
-                            canvas.write_pixel(x, y, color);
-                        }
+                        canvas.write_pixel(x, y, color);
                     }
                 }
                 Err(e) => eprintln!("{e}"),

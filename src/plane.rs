@@ -19,10 +19,7 @@ impl Plane {
                 Some(transformation) => transformation,
                 None => Matrix::identity_matrix(),
             },
-            material: match material {
-                Some(material) => material,
-                None => Material::default(),
-            },
+            material: material.unwrap_or_default(),
         }
     }
 
@@ -43,9 +40,10 @@ impl Plane {
             return Ok(None);
         }
         let t = -ray.origin().y / ray.direction().y();
-        Ok(Some(Intersections {
-            0: vec![Intersection::new(t, Shape::Plane(self.clone()))],
-        }))
+        Ok(Some(Intersections(vec![Intersection::new(
+            t,
+            Shape::Plane(self.clone()),
+        )])))
     }
 
     pub fn normal_at(&self) -> Vector {

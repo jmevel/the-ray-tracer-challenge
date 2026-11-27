@@ -60,6 +60,7 @@ fn vector_equals_vector(world: &mut RayTracerWorld, vector: String, x: f32, y: f
 }
 
 #[then(expr = "{word} = vector\\(√{float}\\/{float}, √{float}\\/{float}, √{float}\\/{float})")]
+#[allow(clippy::too_many_arguments)]
 fn vector_equals_vector2(
     world: &mut RayTracerWorld,
     vector: String,
@@ -77,7 +78,11 @@ fn vector_equals_vector2(
 }
 
 #[then(expr = "{word} = normalize\\({word})")]
-fn vector_equals_vector_normalized(world: &mut RayTracerWorld, vector: String, _vector: String) {
+fn vector_equals_vector_normalized(
+    world: &mut RayTracerWorld,
+    vector: String,
+    _same_vector: String,
+) {
     let expected = world.get_vector(&vector);
     let actual = expected.normalize();
     assert_eq!(&actual, expected);

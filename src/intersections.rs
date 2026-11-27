@@ -9,9 +9,7 @@ impl Intersections {
     pub fn hit(&self) -> Option<&Intersection> {
         let mut positive_elements = self.0.iter().filter(|i| i.t() >= &0f32).peekable();
 
-        if positive_elements.peek().is_none() {
-            return None;
-        }
+        positive_elements.peek()?;
 
         Some(
             positive_elements

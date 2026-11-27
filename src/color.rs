@@ -53,7 +53,7 @@ impl Color {
     ) -> Color {
         let color = match material.pattern {
             Some(pattern) => match pattern {
-                Pattern::SripePattern(stripe_pattern) => stripe_pattern.stripe_at(position).clone(),
+                Pattern::SripePattern(stripe_pattern) => *stripe_pattern.stripe_at(position),
             },
             None => material.color,
         };
@@ -102,8 +102,7 @@ impl Color {
         }
 
         // Add the three contributions together to get the final shading
-        let final_color = ambient + _diffuse + _specular;
-        final_color
+        ambient + _diffuse + _specular
     }
 }
 
@@ -147,6 +146,7 @@ impl Add for &Color {
 impl Add for Color {
     type Output = Color;
 
+    #[allow(clippy::op_ref)]
     fn add(self, rhs: Self) -> Self::Output {
         &self + &rhs
     }

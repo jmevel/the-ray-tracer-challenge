@@ -33,7 +33,7 @@ fn shape_is_the_nth_element_in_world(
         // shape.id() returns a reference which in this case is tied to the MUTABLE borrow of world
         // Uuid is Copy so we can actually clone it to obtain an owned value and the mutable borrow of world is dropped at the end of this block
         // This allows us to later borrow world again as mutable to add the object reference
-        shape.id().clone()
+        *shape.id()
     };
 
     world.add_object_reference(shape_name, world_name, shape_id); // Second mutable borrow of world
@@ -43,6 +43,7 @@ fn shape_is_the_nth_element_in_world(
 #[given(
     expr = "{word}.light ← point_light\\(point\\({float}, {float}, {float}), color\\({float}, {float}, {float}))"
 )]
+#[allow(clippy::too_many_arguments)]
 fn light_of_world_is(
     world: &mut RayTracerWorld,
     world_name: String,
@@ -68,7 +69,7 @@ fn intersections_is_world_intersected_with_ray(
 ) {
     let scene_world = world.get_world(&world_name);
     let ray = world.get_ray(&ray);
-    let intersections = scene_world.intersect(&ray).unwrap();
+    let intersections = scene_world.intersect(ray).unwrap();
 
     world.add_intersections_collection(intersections_name, intersections);
 }

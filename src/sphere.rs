@@ -20,10 +20,7 @@ impl Sphere {
                 Some(transformation) => transformation,
                 None => Matrix::identity_matrix(),
             },
-            material: match material {
-                Some(material) => material,
-                None => Material::default(),
-            },
+            material: material.unwrap_or_default(),
         }
     }
 
@@ -53,12 +50,10 @@ impl Sphere {
         let t1 = (-b - discriminant.sqrt()) / (2.0 * a);
         let t2 = (-b + discriminant.sqrt()) / (2.0 * a);
 
-        Ok(Some(Intersections {
-            0: vec![
-                Intersection::new(t1, Shape::Sphere(self.clone())),
-                Intersection::new(t2, Shape::Sphere(self.clone())),
-            ],
-        }))
+        Ok(Some(Intersections(vec![
+            Intersection::new(t1, Shape::Sphere(*self)),
+            Intersection::new(t2, Shape::Sphere(*self)),
+        ])))
     }
 
     pub fn normal_at(&self, local_point: &Point) -> Vector {

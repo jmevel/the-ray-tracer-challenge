@@ -22,7 +22,7 @@ pub enum ElementType {
     Point(Point),
     Color(Color),
     Vector(Vector),
-    PPM(String),
+    Ppm(String),
     Matrix2x2(Matrix<2, 2>),
     Matrix3x3(Matrix<3, 3>),
     Matrix4x4(Matrix<4, 4>),
@@ -51,13 +51,13 @@ impl RayTracerWorld {
     pub fn get_element(&self, element: &str) -> &ElementType {
         self.elements
             .get(element)
-            .expect(format!("{element} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{element} does not exist"))
     }
 
     pub fn get_mut_element(&mut self, element: &str) -> &mut ElementType {
         self.elements
             .get_mut(element)
-            .expect(format!("{element} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{element} does not exist"))
     }
 
     pub fn add_boolean(&mut self, boolean_name: String, value: bool) {
@@ -69,7 +69,7 @@ impl RayTracerWorld {
         let ElementType::Boolean(value) = self
             .elements
             .get(boolean)
-            .expect(format!("{boolean} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{boolean} does not exist"))
         else {
             panic!("{boolean} is not a boolean")
         };
@@ -85,7 +85,7 @@ impl RayTracerWorld {
         let ElementType::Integer(value) = self
             .elements
             .get(integer)
-            .expect(format!("{integer} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{integer} does not exist"))
         else {
             panic!("{integer} is not an integer")
         };
@@ -100,7 +100,7 @@ impl RayTracerWorld {
         let ElementType::Float(value) = self
             .elements
             .get(float)
-            .expect(format!("{float} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{float} does not exist"))
         else {
             panic!("{float} is not a float")
         };
@@ -115,7 +115,7 @@ impl RayTracerWorld {
         let ElementType::Point(point) = self
             .elements
             .get(point)
-            .expect(format!("{point} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{point} does not exist"))
         else {
             panic!("{point} is not a point");
         };
@@ -130,7 +130,7 @@ impl RayTracerWorld {
         let ElementType::Color(color) = self
             .elements
             .get(color)
-            .expect(format!("{color} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{color} does not exist"))
         else {
             panic!("{color} is not a color");
         };
@@ -146,7 +146,7 @@ impl RayTracerWorld {
         let ElementType::Vector(vector) = self
             .elements
             .get(vector)
-            .expect(format!("{vector} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{vector} does not exist"))
         else {
             panic!("{vector} is not a vector");
         };
@@ -162,7 +162,7 @@ impl RayTracerWorld {
         let ElementType::Canvas(canvas) = self
             .elements
             .get(canvas)
-            .expect(format!("{canvas} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{canvas} does not exist"))
         else {
             panic!("{canvas} is not a canvas");
         };
@@ -173,7 +173,7 @@ impl RayTracerWorld {
         let ElementType::Canvas(canvas) = self
             .elements
             .get_mut(canvas)
-            .expect(format!("{canvas} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{canvas} does not exist"))
         else {
             panic!("{canvas} is not a canvas");
         };
@@ -181,14 +181,14 @@ impl RayTracerWorld {
     }
 
     pub fn add_ppm(&mut self, ppm_name: String, ppm: String) {
-        self.elements.insert(ppm_name, ElementType::PPM(ppm));
+        self.elements.insert(ppm_name, ElementType::Ppm(ppm));
     }
 
     pub fn get_ppm(&self, ppm: &str) -> &str {
-        let ElementType::PPM(ppm) = self
+        let ElementType::Ppm(ppm) = self
             .elements
             .get(ppm)
-            .expect(format!("{ppm} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{ppm} does not exist"))
         else {
             panic!("{ppm} is not a ppm");
         };
@@ -209,7 +209,7 @@ impl RayTracerWorld {
         let ElementType::Matrix3x3(matrix) = self
             .elements
             .get(matrix)
-            .expect(format!("{matrix} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{matrix} does not exist"))
         else {
             panic!("{matrix} is not a 3x3 matrix");
         };
@@ -225,7 +225,7 @@ impl RayTracerWorld {
         let ElementType::Matrix4x4(matrix) = self
             .elements
             .get(matrix)
-            .expect(format!("{matrix} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{matrix} does not exist"))
         else {
             panic!("{matrix} is not a 4x4 matrix");
         };
@@ -240,7 +240,7 @@ impl RayTracerWorld {
         let ElementType::Ray(ray) = self
             .elements
             .get(ray)
-            .expect(format!("{ray} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{ray} does not exist"))
         else {
             panic!("{ray} is not a ray");
         };
@@ -252,32 +252,29 @@ impl RayTracerWorld {
     }
 
     pub fn get_shape(&self, shape: &str) -> &Shape {
-        let shape = match self
+        (match self
             .elements
             .get(shape)
-            .expect(format!("{shape} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{shape} does not exist"))
         {
             ElementType::Shape(shape) => shape,
             ElementType::SceneWorldObjectReference((parent_name, uuid)) => {
                 let scene_world = self.get_world(parent_name);
-                let shape = scene_world
+                scene_world
                     .elements
                     .iter()
                     .find(|shape| shape.id() == uuid)
-                    .expect("Sphere not found");
-                shape
+                    .expect("Sphere not found")
             }
             _ => panic!("{shape} is not a sphere"),
-        };
-
-        shape
+        }) as _
     }
 
     pub fn get_mut_shape(&mut self, shape: &str) -> &mut Shape {
         let ElementType::Shape(shape) = self
             .elements
             .get_mut(shape)
-            .expect(format!("{shape} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{shape} does not exist"))
         else {
             panic!("{shape} is not a sphere");
         };
@@ -297,7 +294,7 @@ impl RayTracerWorld {
         let ElementType::Intersection(intersection) = self
             .elements
             .get(intersection)
-            .expect(format!("{intersection} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{intersection} does not exist"))
         else {
             panic!("{intersection} is not a intersection");
         };
@@ -322,7 +319,7 @@ impl RayTracerWorld {
         let ElementType::IntersectionsCollection(intersections_collection) = self
             .elements
             .get(intersections_collection)
-            .expect(format!("{intersections_collection} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{intersections_collection} does not exist"))
         else {
             panic!("{intersections_collection} is not a intersections_collection");
         };
@@ -338,7 +335,7 @@ impl RayTracerWorld {
         let ElementType::PointLight(point_light) = self
             .elements
             .get(point_light)
-            .expect(format!("{point_light} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{point_light} does not exist"))
         else {
             panic!("{point_light} is not a point light");
         };
@@ -354,7 +351,7 @@ impl RayTracerWorld {
         let ElementType::Material(material) = self
             .elements
             .get(material)
-            .expect(format!("{material} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{material} does not exist"))
         else {
             panic!("{material} is not a material");
         };
@@ -380,7 +377,7 @@ impl RayTracerWorld {
         let ElementType::World(world) = self
             .elements
             .get(world)
-            .expect(format!("{world} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{world} does not exist"))
         else {
             panic!("{world} is not a world");
         };
@@ -391,7 +388,7 @@ impl RayTracerWorld {
         let ElementType::World(world) = self
             .elements
             .get_mut(world)
-            .expect(format!("{world} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{world} does not exist"))
         else {
             panic!("{world} is not a world");
         };
@@ -407,7 +404,7 @@ impl RayTracerWorld {
         let ElementType::Computations(computation) = self
             .elements
             .get(computation)
-            .expect(format!("{computation} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{computation} does not exist"))
         else {
             panic!("{computation} is not a computation");
         };
@@ -430,7 +427,7 @@ impl RayTracerWorld {
         let ElementType::Camera(value) = self
             .elements
             .get(camera)
-            .expect(format!("{camera} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{camera} does not exist"))
         else {
             panic!("{camera} is not a camera")
         };
@@ -441,7 +438,7 @@ impl RayTracerWorld {
         let ElementType::Camera(value) = self
             .elements
             .get_mut(camera)
-            .expect(format!("{camera} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{camera} does not exist"))
         else {
             panic!("{camera} is not a camera")
         };
@@ -457,7 +454,7 @@ impl RayTracerWorld {
         let ElementType::Pattern(value) = self
             .elements
             .get(pattern)
-            .expect(format!("{pattern} does not exist").as_str())
+            .unwrap_or_else(|| panic!("{pattern} does not exist"))
         else {
             panic!("{pattern} is not a pattern")
         };

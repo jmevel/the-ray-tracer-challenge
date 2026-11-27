@@ -59,7 +59,7 @@ fn ambient_of_element_material_is_value(
         .iter_mut()
         .find(|shape| shape.id() == &uuid)
         .expect("Shape not found");
-    let mut new_material = shape.material().clone();
+    let mut new_material = *shape.material();
     new_material.ambient = new_ambient;
     shape.set_material(new_material);
 }
@@ -67,6 +67,7 @@ fn ambient_of_element_material_is_value(
 #[given(
     expr = "{word}.pattern ← stripe_pattern\\(color\\({float}, {float}, {float}), color\\({float}, {float}, {float}))"
 )]
+#[allow(clippy::too_many_arguments)]
 fn material_pattern_is_stripe_pattern(
     world: &mut RayTracerWorld,
     material: String,
