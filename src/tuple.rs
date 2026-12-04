@@ -1,11 +1,11 @@
 use crate::Matrix;
 
 pub trait Tuple {
-    fn x(&self) -> f32;
-    fn y(&self) -> f32;
-    fn z(&self) -> f32;
-    fn w(&self) -> f32;
-    fn new(x: f32, y: f32, z: f32, w: f32) -> Self;
+    fn x(&self) -> f64;
+    fn y(&self) -> f64;
+    fn z(&self) -> f64;
+    fn w(&self) -> f64;
+    fn new(x: f64, y: f64, z: f64, w: f64) -> Self;
     fn transform(&self, transformations: &Matrix<4, 4>) -> Self
     where
         Self: Sized,
@@ -144,15 +144,15 @@ macro_rules! impl_mul_for_tuple {
 }
 
 #[macro_export]
-macro_rules! impl_mul_f32_for_tuple {
+macro_rules! impl_mul_f64_for_tuple {
     ($type: ty) => {
-        impl Mul<f32> for &$type
+        impl Mul<f64> for &$type
         where
             $type: Tuple,
         {
             type Output = $type;
 
-            fn mul(self, scalar: f32) -> Self::Output {
+            fn mul(self, scalar: f64) -> Self::Output {
                 Tuple::new(
                     self.x * scalar,
                     self.y * scalar,
@@ -161,13 +161,13 @@ macro_rules! impl_mul_f32_for_tuple {
                 )
             }
         }
-        impl Mul<f32> for $type
+        impl Mul<f64> for $type
         where
             $type: Tuple,
         {
             type Output = $type;
 
-            fn mul(self, scalar: f32) -> Self::Output {
+            fn mul(self, scalar: f64) -> Self::Output {
                 &self * scalar
             }
         }
@@ -191,15 +191,15 @@ macro_rules! impl_mul_matrix_for_tuple {
 }
 
 #[macro_export]
-macro_rules! impl_div_f32_for_tuple {
+macro_rules! impl_div_f64_for_tuple {
     ($type: ty) => {
-        impl Div<f32> for &$type
+        impl Div<f64> for &$type
         where
             $type: Tuple,
         {
             type Output = $type;
 
-            fn div(self, fraction: f32) -> Self::Output {
+            fn div(self, fraction: f64) -> Self::Output {
                 <$type>::new(
                     self.x / fraction,
                     self.y / fraction,

@@ -34,9 +34,9 @@ fn pattern_color_2_is_color(world: &mut RayTracerWorld, pattern: String, expecte
 fn stripe_at_equals_color(
     world: &mut RayTracerWorld,
     pattern: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
     expected_color: String,
 ) {
     let pattern = world.get_pattern(&pattern);

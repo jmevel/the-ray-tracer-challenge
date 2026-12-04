@@ -1,8 +1,8 @@
-use crate::{Intersection, Point, Ray, Shape, Vector};
+use crate::{Intersection, Point, Ray, Shape, Vector, float::EPSILON};
 
 #[derive(Debug)]
 pub struct Computations {
-    pub t: f32,
+    pub t: f64,
     pub object: Shape,
     pub point: Point,
     pub over_point: Point,
@@ -29,10 +29,7 @@ impl Computations {
             }
         };
 
-        // Somehow the global EPSILON value was still too big and lots of black dots were appearing on the floor and walls
-        // Raising the value only here fixed the issue. Should I use some f64 in some places? I'm a bit lost
-        const SPECIAL_EPSILON: f32 = 0.002;
-        let over_point = &point + &(normal_vector * SPECIAL_EPSILON);
+        let over_point = &point + &(normal_vector * EPSILON);
 
         Ok(Self {
             t: intersection.t().to_owned(),

@@ -1,6 +1,6 @@
 use crate::float::float_equals;
 use crate::{
-    Matrix, impl_display_for_tuple, impl_div_f32_for_tuple, impl_mul_f32_for_tuple,
+    Matrix, impl_display_for_tuple, impl_div_f64_for_tuple, impl_mul_f64_for_tuple,
     impl_mul_matrix_for_tuple, impl_neg_for_tuple, impl_sub_for_tuple,
 };
 use crate::{Tuple, Vector, impl_partial_eq_for_tuple};
@@ -10,32 +10,32 @@ use std::ops::{Add, Div, Mul, Sub};
 
 #[derive(Debug, Clone, Copy)]
 pub struct Point {
-    pub x: f32,
-    pub y: f32,
-    pub z: f32,
-    pub w: f32,
+    pub x: f64,
+    pub y: f64,
+    pub z: f64,
+    pub w: f64,
 }
 
 impl Point {
-    pub fn new_point(x: f32, y: f32, z: f32) -> Self {
+    pub fn new_point(x: f64, y: f64, z: f64) -> Self {
         Self { x, y, z, w: 1.0 }
     }
 }
 
 impl Tuple for Point {
-    fn x(&self) -> f32 {
+    fn x(&self) -> f64 {
         self.x
     }
-    fn y(&self) -> f32 {
+    fn y(&self) -> f64 {
         self.y
     }
-    fn z(&self) -> f32 {
+    fn z(&self) -> f64 {
         self.z
     }
-    fn w(&self) -> f32 {
+    fn w(&self) -> f64 {
         self.w
     }
-    fn new(x: f32, y: f32, z: f32, w: f32) -> Self {
+    fn new(x: f64, y: f64, z: f64, w: f64) -> Self {
         Self { x, y, z, w }
     }
 }
@@ -70,6 +70,6 @@ impl_display_for_tuple!(Point);
 impl_partial_eq_for_tuple!(Point);
 impl_sub_for_tuple!(Point);
 impl_neg_for_tuple!(Point);
-impl_mul_f32_for_tuple!(Point);
+impl_mul_f64_for_tuple!(Point);
 impl_mul_matrix_for_tuple!(Point);
-impl_div_f32_for_tuple!(Point);
+impl_div_f64_for_tuple!(Point);

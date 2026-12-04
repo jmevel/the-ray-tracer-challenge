@@ -48,9 +48,9 @@ fn color_is_lighting2(
     color_name: String,
     material: String,
     light_point: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
     eye_vector: String,
     normal_vector: String,
     in_shadow: bool,
@@ -88,9 +88,9 @@ fn color_added_to_color_equals_color(
     world: &mut RayTracerWorld,
     tuple1: String,
     tuple2: String,
-    red: f32,
-    green: f32,
-    blue: f32,
+    red: f64,
+    green: f64,
+    blue: f64,
 ) {
     tuple_added_to_tuple_equals_tuple(world, tuple1, tuple2, red, green, blue, 1.0);
 }
@@ -100,14 +100,14 @@ fn multiplied_color_by_color_equals_color(
     world: &mut RayTracerWorld,
     color1: String,
     scalar_or_color: String,
-    red: f32,
-    green: f32,
-    blue: f32,
+    red: f64,
+    green: f64,
+    blue: f64,
 ) {
     let expected = Color::new_color(red, green, blue);
     let color1 = world.get_color(&color1);
 
-    let result = match scalar_or_color.parse::<f32>() {
+    let result = match scalar_or_color.parse::<f64>() {
         Ok(scalar) => color1 * scalar,
         Err(_) => {
             let color2 = world.get_color(&scalar_or_color);

@@ -6,7 +6,7 @@ use cucumber::{given, then, when};
 use the_ray_tracer_challenge::{Color, Point, Tuple, Vector};
 
 #[given(expr = "{word} ← tuple\\({float}, {float}, {float}, {float})")]
-fn tuple_is(world: &mut RayTracerWorld, tuple: String, x: f32, y: f32, z: f32, w: f32) {
+fn tuple_is(world: &mut RayTracerWorld, tuple: String, x: f64, y: f64, z: f64, w: f64) {
     match w {
         1.0 => world.add_point(tuple, Point::new(x, y, z, w)),
         _ => world.add_vector(tuple, Vector::new(x, y, z, w)),
@@ -14,17 +14,17 @@ fn tuple_is(world: &mut RayTracerWorld, tuple: String, x: f32, y: f32, z: f32, w
 }
 
 #[given(expr = "{word} ← point\\({float}, {float}, {float})")]
-fn tuple_is_point(world: &mut RayTracerWorld, tuple: String, x: f32, y: f32, z: f32) {
+fn tuple_is_point(world: &mut RayTracerWorld, tuple: String, x: f64, y: f64, z: f64) {
     world.add_point(tuple, Point::new_point(x, y, z));
 }
 
 #[given(expr = "{word} ← color\\({float}, {float}, {float})")]
-fn tuple_is_color(world: &mut RayTracerWorld, tuple: String, x: f32, y: f32, z: f32) {
+fn tuple_is_color(world: &mut RayTracerWorld, tuple: String, x: f64, y: f64, z: f64) {
     world.add_color(tuple, Color::new_color(x, y, z));
 }
 
 #[given(expr = "{word} ← vector\\({float}, {float}, {float})")]
-pub fn tuple_is_vector(world: &mut RayTracerWorld, tuple: String, x: f32, y: f32, z: f32) {
+pub fn tuple_is_vector(world: &mut RayTracerWorld, tuple: String, x: f64, y: f64, z: f64) {
     world.add_vector(tuple, Vector::new_vector(x, y, z));
 }
 
@@ -32,14 +32,14 @@ pub fn tuple_is_vector(world: &mut RayTracerWorld, tuple: String, x: f32, y: f32
 pub fn tuple_is_vector2(
     world: &mut RayTracerWorld,
     tuple: String,
-    x_numerator: f32,
-    x_denominator: f32,
-    y_numerator: f32,
-    y_denominator: f32,
-    z: f32,
+    x_numerator: f64,
+    x_denominator: f64,
+    y_numerator: f64,
+    y_denominator: f64,
+    z: f64,
 ) {
-    let x = f32::sqrt(x_numerator) / x_denominator;
-    let y = f32::sqrt(y_numerator) / y_denominator;
+    let x = f64::sqrt(x_numerator) / x_denominator;
+    let y = f64::sqrt(y_numerator) / y_denominator;
     world.add_vector(tuple, Vector::new_vector(x, y, z));
 }
 
@@ -51,7 +51,7 @@ fn tuple_is_normalization(world: &mut RayTracerWorld, tuple2: String, tuple1: St
 
 #[then(expr = "{word}.x = {float}")]
 #[then(expr = "{word}.red = {float}")]
-fn x_equal(world: &mut RayTracerWorld, tuple: String, x: f32) {
+fn x_equal(world: &mut RayTracerWorld, tuple: String, x: f64) {
     match world.get_element(&tuple) {
         ElementType::Point(point) => assert_eq!(point.x(), x),
         ElementType::Color(color) => assert_eq!(color.x(), x),
@@ -62,7 +62,7 @@ fn x_equal(world: &mut RayTracerWorld, tuple: String, x: f32) {
 
 #[then(expr = "{word}.y = {float}")]
 #[then(expr = "{word}.green = {float}")]
-fn y_equal(world: &mut RayTracerWorld, tuple: String, y: f32) {
+fn y_equal(world: &mut RayTracerWorld, tuple: String, y: f64) {
     match world.get_element(&tuple) {
         ElementType::Point(point) => assert_eq!(point.y(), y),
         ElementType::Color(color) => assert_eq!(color.y(), y),
@@ -73,7 +73,7 @@ fn y_equal(world: &mut RayTracerWorld, tuple: String, y: f32) {
 
 #[then(expr = "{word}.z = {float}")]
 #[then(expr = "{word}.blue = {float}")]
-fn z_equal(world: &mut RayTracerWorld, tuple: String, z: f32) {
+fn z_equal(world: &mut RayTracerWorld, tuple: String, z: f64) {
     match world.get_element(&tuple) {
         ElementType::Point(point) => assert_eq!(point.z(), z),
         ElementType::Color(color) => assert_eq!(color.z(), z),
@@ -83,7 +83,7 @@ fn z_equal(world: &mut RayTracerWorld, tuple: String, z: f32) {
 }
 
 #[then(expr = "{word}.w = {float}")]
-fn w_equal(world: &mut RayTracerWorld, tuple: String, w: f32) {
+fn w_equal(world: &mut RayTracerWorld, tuple: String, w: f64) {
     match world.get_element(&tuple) {
         ElementType::Point(point) => assert_eq!(point.w(), w),
         ElementType::Color(color) => assert_eq!(color.w(), w),
@@ -96,7 +96,7 @@ fn w_equal(world: &mut RayTracerWorld, tuple: String, w: f32) {
 #[then(
     regex = r"^(\w+) = tuple\(([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?)\)$"
 )]
-fn tuple_equals_tuple(world: &mut RayTracerWorld, tuple: String, x: f32, y: f32, z: f32, w: f32) {
+fn tuple_equals_tuple(world: &mut RayTracerWorld, tuple: String, x: f64, y: f64, z: f64, w: f64) {
     match world.get_element(&tuple) {
         ElementType::Point(point) => assert_eq!(point, &Point::new(x, y, z, w)),
         ElementType::Color(color) => assert_eq!(color, &Color::new(x, y, z, w)),
@@ -110,10 +110,10 @@ pub fn tuple_added_to_tuple_equals_tuple(
     world: &mut RayTracerWorld,
     tuple1: String,
     tuple2: String,
-    x: f32,
-    y: f32,
-    z: f32,
-    w: f32,
+    x: f64,
+    y: f64,
+    z: f64,
+    w: f64,
 ) {
     match (world.get_element(&tuple1), world.get_element(&tuple2)) {
         (ElementType::Color(color1), ElementType::Color(color2)) => {
@@ -134,9 +134,9 @@ fn tuple_subtracted_to_tuple_equals_vector(
     world: &mut RayTracerWorld,
     tuple1: String,
     tuple2: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let expected = Vector::new_vector(x, y, z);
     match (world.get_element(&tuple1), world.get_element(&tuple2)) {
@@ -158,9 +158,9 @@ fn point_subtracted_to_vector_equals_point(
     world: &mut RayTracerWorld,
     point: String,
     vector: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let expected = Point::new_point(x, y, z);
     let point = world.get_point(&point);
@@ -175,9 +175,9 @@ fn color_subtracted_to_color_equals_color(
     world: &mut RayTracerWorld,
     tuple1: String,
     tuple2: String,
-    red: f32,
-    green: f32,
-    blue: f32,
+    red: f64,
+    green: f64,
+    blue: f64,
 ) {
     tuple_subtracted_to_tuple_equals_vector(world, tuple1, tuple2, red, green, blue);
 }
@@ -186,10 +186,10 @@ fn color_subtracted_to_color_equals_color(
 fn negated_tuple_equals_tuple(
     world: &mut RayTracerWorld,
     tuple: String,
-    x: f32,
-    y: f32,
-    z: f32,
-    w: f32,
+    x: f64,
+    y: f64,
+    z: f64,
+    w: f64,
 ) {
     match world.get_element(&tuple) {
         ElementType::Point(point) => {
@@ -212,11 +212,11 @@ fn negated_tuple_equals_tuple(
 fn multiplied_tuple_by_scalar_equals_tuple(
     world: &mut RayTracerWorld,
     tuple: String,
-    scalar: f32,
-    x: f32,
-    y: f32,
-    z: f32,
-    w: f32,
+    scalar: f64,
+    x: f64,
+    y: f64,
+    z: f64,
+    w: f64,
 ) {
     match world.get_element(&tuple) {
         ElementType::Point(point) => {
@@ -239,11 +239,11 @@ fn multiplied_tuple_by_scalar_equals_tuple(
 fn divided_tuple_by_fraction_equals_tuple(
     world: &mut RayTracerWorld,
     tuple: String,
-    fraction: f32,
-    x: f32,
-    y: f32,
-    z: f32,
-    w: f32,
+    fraction: f64,
+    x: f64,
+    y: f64,
+    z: f64,
+    w: f64,
 ) {
     match world.get_element(&tuple) {
         ElementType::Point(point) => {

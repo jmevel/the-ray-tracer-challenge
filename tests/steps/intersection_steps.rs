@@ -5,7 +5,7 @@ use crate::steps::ray_tracer_world::RayTracerWorld;
 
 #[given(expr = "{word} ← intersection\\({float}, {word})")]
 #[when(expr = "{word} ← intersection\\({float}, {word})")]
-fn intersection_is(world: &mut RayTracerWorld, intersection_name: String, t: f32, shape: String) {
+fn intersection_is(world: &mut RayTracerWorld, intersection_name: String, t: f64, shape: String) {
     let shape = world.get_shape(&shape).clone();
     let intersection = Intersection::new(t, shape);
     world.add_intersection(intersection_name, Some(intersection));
@@ -64,7 +64,7 @@ fn entity_is_hit(world: &mut RayTracerWorld, hit_name: String, intersections_col
 
 // i.t = 3.5
 #[then(regex = r"^(\w+)\.t = ([+-]?\d+(?:\.\d+)?)$")]
-fn t_of_intersection_equals(world: &mut RayTracerWorld, intersection_name: String, t: f32) {
+fn t_of_intersection_equals(world: &mut RayTracerWorld, intersection_name: String, t: f64) {
     let intersection = world.get_intersection(&intersection_name).clone().unwrap();
     assert_eq!(intersection.t(), &t);
 }
@@ -74,7 +74,7 @@ fn t_of_intersection_at_index_equals(
     world: &mut RayTracerWorld,
     intersections_collection_name: String,
     index: usize,
-    t: f32,
+    t: f64,
 ) {
     let intersections = world
         .get_intersections_collection(&intersections_collection_name)
@@ -88,10 +88,10 @@ fn t_of_intersection_at_index_equals(
 fn computations_over_point_z_over_minus_epsilon_divided_by_integer(
     world: &mut RayTracerWorld,
     computations: String,
-    expected_denominator: f32,
+    expected_denominator: f64,
 ) {
     let computations = world.get_computations(&computations);
-    let expected = f32::EPSILON / expected_denominator;
+    let expected = f64::EPSILON / expected_denominator;
 
     assert!(
         computations.over_point.z() < expected,

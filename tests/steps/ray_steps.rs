@@ -10,12 +10,12 @@ use crate::steps::ray_tracer_world::RayTracerWorld;
 fn ray_is_point_and_vector(
     world: &mut RayTracerWorld,
     ray_name: String,
-    origin_x: f32,
-    origin_y: f32,
-    origin_z: f32,
-    direction_x: f32,
-    direction_y: f32,
-    direction_z: f32,
+    origin_x: f64,
+    origin_y: f64,
+    origin_z: f64,
+    direction_x: f64,
+    direction_y: f64,
+    direction_z: f64,
 ) {
     let origin = Point::new_point(origin_x, origin_y, origin_z);
     let direction = Vector::new_vector(direction_x, direction_y, direction_z);
@@ -67,10 +67,10 @@ fn ray_direction_equals_direction(world: &mut RayTracerWorld, ray: String, direc
 fn position_of_ray_equals_point(
     world: &mut RayTracerWorld,
     ray: String,
-    position: f32,
-    x: f32,
-    y: f32,
-    z: f32,
+    position: f64,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let ray = world.get_ray(&ray);
     let expected_position = Point::new_point(x, y, z);
@@ -81,14 +81,14 @@ fn position_of_ray_equals_point(
 #[then(
     regex = r"^(\w+)\.origin = point\(([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?)\)$"
 )]
-fn ray_origin_equals_point(world: &mut RayTracerWorld, ray: String, x: f32, y: f32, z: f32) {
+fn ray_origin_equals_point(world: &mut RayTracerWorld, ray: String, x: f64, y: f64, z: f64) {
     let expected = Point::new_point(x, y, z);
     let ray = world.get_ray(&ray);
     assert_eq!(ray.origin(), &expected);
 }
 
 #[then(expr = "{word}.direction = vector\\({float}, {float}, {float})")]
-fn ray_direction_equals_vector(world: &mut RayTracerWorld, ray: String, x: f32, y: f32, z: f32) {
+fn ray_direction_equals_vector(world: &mut RayTracerWorld, ray: String, x: f64, y: f64, z: f64) {
     let expected = Vector::new_vector(x, y, z);
     let ray = world.get_ray(&ray);
     assert_eq!(ray.direction(), &expected);
@@ -98,17 +98,17 @@ fn ray_direction_equals_vector(world: &mut RayTracerWorld, ray: String, x: f32, 
 fn ray_direction_equals_vector2(
     world: &mut RayTracerWorld,
     ray: String,
-    x_numerator: f32,
-    x_denominator: f32,
-    y: f32,
-    z_numerator: f32,
-    z_denominator: f32,
+    x_numerator: f64,
+    x_denominator: f64,
+    y: f64,
+    z_numerator: f64,
+    z_denominator: f64,
 ) {
     let ray = world.get_ray(&ray);
     let expected_direction = Vector::new_vector(
-        -f32::sqrt(x_numerator) / x_denominator,
+        -f64::sqrt(x_numerator) / x_denominator,
         y,
-        f32::sqrt(z_numerator) / z_denominator,
+        f64::sqrt(z_numerator) / z_denominator,
     );
     assert_eq!(ray.direction(), &expected_direction);
 }

@@ -19,9 +19,9 @@ fn shape_is_plane(world: &mut RayTracerWorld, test_shape_name: String) {
 fn set_transform_translation_to_shape(
     world: &mut RayTracerWorld,
     shape: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let shape = world.get_mut_shape(&shape);
     shape.set_transform(Matrix::new_translation(x, y, z));
@@ -31,9 +31,9 @@ fn set_transform_translation_to_shape(
 fn set_transform_scaling_to_shape(
     world: &mut RayTracerWorld,
     shape: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let shape = world.get_mut_shape(&shape);
     shape.set_transform(Matrix::new_scaling(x, y, z));
@@ -72,9 +72,9 @@ fn normal_is_normal_at(
     world: &mut RayTracerWorld,
     normal_name: String,
     sphere: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let shape = world.get_shape(&sphere);
     let point = Point::new_point(x, y, z);
@@ -90,16 +90,16 @@ fn normal_is_normal_at2(
     world: &mut RayTracerWorld,
     normal_name: String,
     sphere: String,
-    x_numerator: f32,
-    x_denominator: f32,
-    y_numerator: f32,
-    y_denominator: f32,
-    z_numerator: f32,
-    z_denominator: f32,
+    x_numerator: f64,
+    x_denominator: f64,
+    y_numerator: f64,
+    y_denominator: f64,
+    z_numerator: f64,
+    z_denominator: f64,
 ) {
-    let x = f32::sqrt(x_numerator) / x_denominator;
-    let y = f32::sqrt(y_numerator) / y_denominator;
-    let z = f32::sqrt(z_numerator) / z_denominator;
+    let x = f64::sqrt(x_numerator) / x_denominator;
+    let y = f64::sqrt(y_numerator) / y_denominator;
+    let z = f64::sqrt(z_numerator) / z_denominator;
     normal_is_normal_at(world, normal_name, sphere, x, y, z);
 }
 
@@ -111,14 +111,14 @@ fn normal_is_normal_at3(
     world: &mut RayTracerWorld,
     normal_name: String,
     shape: String,
-    x: f32,
-    y_numerator: f32,
-    y_denominator: f32,
-    z_numerator: f32,
-    z_denominator: f32,
+    x: f64,
+    y_numerator: f64,
+    y_denominator: f64,
+    z_numerator: f64,
+    z_denominator: f64,
 ) {
-    let y = f32::sqrt(y_numerator) / y_denominator;
-    let z = -f32::sqrt(z_numerator) / z_denominator;
+    let y = f64::sqrt(y_numerator) / y_denominator;
+    let z = -f64::sqrt(z_numerator) / z_denominator;
     normal_is_normal_at(world, normal_name, shape, x, y, z);
 }
 
@@ -152,9 +152,9 @@ fn material_of_sphere_equals_material(
 fn shape_transform_equals_translation(
     world: &mut RayTracerWorld,
     shape: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let actual = world.get_shape(&shape);
     let expected = Matrix::new_translation(x, y, z);

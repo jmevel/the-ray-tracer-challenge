@@ -6,7 +6,7 @@ pub struct Material {
     pub ambient: ReflectionValue,
     pub diffuse: ReflectionValue,
     pub specular: ReflectionValue,
-    pub shininess: f32,
+    pub shininess: f64,
     pub pattern: Option<Pattern>,
 }
 
@@ -16,7 +16,7 @@ impl Material {
         ambient: Option<ReflectionValue>,
         diffuse: Option<ReflectionValue>,
         specular: Option<ReflectionValue>,
-        shininess: Option<f32>,
+        shininess: Option<f64>,
         pattern: Option<Pattern>,
     ) -> Self {
         // In the scenarion 'The default world' in 'world.feature', the test is unclear if we are supposed to use the values from a 'default' material or not

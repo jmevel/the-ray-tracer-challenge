@@ -6,7 +6,7 @@ use crate::steps::ray_tracer_world::RayTracerWorld;
 #[then(
     regex = r"^(\w+) = point\(([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?)\)$"
 )]
-fn point_equals_point(world: &mut RayTracerWorld, point: String, x: f32, y: f32, z: f32) {
+fn point_equals_point(world: &mut RayTracerWorld, point: String, x: f64, y: f64, z: f64) {
     let expected = Point::new_point(x, y, z);
     let actual = world.get_point(&point);
     assert_eq!(actual, &expected);

@@ -7,7 +7,7 @@ pub struct Intersections(pub Vec<Intersection>);
 
 impl Intersections {
     pub fn hit(&self) -> Option<&Intersection> {
-        let mut positive_elements = self.0.iter().filter(|i| i.t() >= &0f32).peekable();
+        let mut positive_elements = self.0.iter().filter(|i| i.t() >= &0f64).peekable();
 
         positive_elements.peek()?;
 

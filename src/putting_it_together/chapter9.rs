@@ -1,4 +1,4 @@
-use std::{f32, fs};
+use std::{f64, fs};
 
 use the_ray_tracer_challenge::{
     Camera, Color, Material, Matrix, Plane, Point, PointLight, ReflectionValue, Shape, Sphere,
@@ -70,7 +70,7 @@ pub fn putting_it_together() {
     let camera = Camera::new(
         2000,
         1000,
-        f32::consts::PI / 3.0,
+        f64::consts::PI / 3.0,
         Some(Matrix::<4, 4>::view_transform(
             &Point::new_point(0.0, 1.5, -5.0),
             &Point::new_point(0.1, 1.0, 0.0),

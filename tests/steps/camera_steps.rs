@@ -1,4 +1,4 @@
-use std::f32;
+use std::f64;
 
 use cucumber::{given, then, when};
 use the_ray_tracer_challenge::{Camera, Matrix};
@@ -12,8 +12,8 @@ fn value_is_integer(world: &mut RayTracerWorld, integer_name: String, value: usi
 }
 
 #[given(expr = "{word} ← π\\/{float}")]
-fn value_is_float(world: &mut RayTracerWorld, float_name: String, denominator: f32) {
-    world.add_float(float_name, f32::consts::PI / denominator);
+fn value_is_float(world: &mut RayTracerWorld, float_name: String, denominator: f64) {
+    world.add_float(float_name, f64::consts::PI / denominator);
 }
 
 #[given(expr = "{word} ← camera\\({int}, {int}, π\\/{int})")]
@@ -24,7 +24,7 @@ fn camera_is(
     vsize: usize,
     field_of_view_denominator: usize,
 ) {
-    let field_of_view = f32::consts::PI / field_of_view_denominator as f32;
+    let field_of_view = f64::consts::PI / field_of_view_denominator as f64;
     world.add_camera(camera_name, Camera::new(hsize, vsize, field_of_view, None));
 }
 
@@ -77,15 +77,15 @@ fn vsize_of_camera_equals_value(world: &mut RayTracerWorld, camera: String, valu
 fn field_of_view_of_camera_equals_value(
     world: &mut RayTracerWorld,
     camera: String,
-    denominator: f32,
+    denominator: f64,
 ) {
     let camera = world.get_camera(&camera);
-    let expected = f32::consts::PI / denominator;
+    let expected = f64::consts::PI / denominator;
     assert_eq!(camera.field_of_view(), expected);
 }
 
 #[then(expr = "{word}.pixel_size = {float}")]
-fn camera_pixel_size_equals(world: &mut RayTracerWorld, camera: String, expected_pixel_size: f32) {
+fn camera_pixel_size_equals(world: &mut RayTracerWorld, camera: String, expected_pixel_size: f64) {
     let camera = world.get_camera(&camera);
     assert_eq!(camera.pixel_size(), expected_pixel_size);
 }
@@ -107,13 +107,13 @@ fn ray_is_ray_for_pixel(
 fn camera_transform_is_rotation_y_and_translation(
     world: &mut RayTracerWorld,
     camera: String,
-    rotation_y_denominator: f32,
-    translation_x: f32,
-    translation_y: f32,
-    translation_z: f32,
+    rotation_y_denominator: f64,
+    translation_x: f64,
+    translation_y: f64,
+    translation_z: f64,
 ) {
     let camera = world.get_mut_camera(&camera);
-    let transformation = Matrix::new_rotation_y(f32::consts::PI / rotation_y_denominator)
+    let transformation = Matrix::new_rotation_y(f64::consts::PI / rotation_y_denominator)
         * Matrix::new_translation(translation_x, translation_y, translation_z);
     camera.transform = transformation;
 }

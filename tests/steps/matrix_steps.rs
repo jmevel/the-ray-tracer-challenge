@@ -83,13 +83,13 @@ fn matrix_is_inverse_of_matrix(
 fn transformation_is_scaling_and_rotation_z(
     world: &mut RayTracerWorld,
     transformation_name: String,
-    x: f32,
-    y: f32,
-    z: f32,
-    denominator: f32,
+    x: f64,
+    y: f64,
+    z: f64,
+    denominator: f64,
 ) {
     let transformation: Matrix<4, 4> =
-        Matrix::new_rotation_z(std::f32::consts::PI / denominator).scale(x, y, z);
+        Matrix::new_rotation_z(std::f64::consts::PI / denominator).scale(x, y, z);
     world.add_matrix4x4(transformation_name, transformation);
 }
 
@@ -99,7 +99,7 @@ fn matrix_index_equals(
     matrix: String,
     row_idx: usize,
     col_idx: usize,
-    value: f32,
+    value: f64,
 ) {
     match world.get_element(&matrix) {
         ElementType::Matrix2x2(matrix) => {
@@ -172,10 +172,10 @@ fn matrix_multiplied_by_tuple_equals_tuple(
     world: &mut RayTracerWorld,
     matrix: String,
     tuple: String,
-    x: f32,
-    y: f32,
-    z: f32,
-    w: f32,
+    x: f64,
+    y: f64,
+    z: f64,
+    w: f64,
 ) {
     let matrix = world.get_matrix4x4(&matrix);
     match world.get_element(&tuple) {
@@ -213,7 +213,7 @@ fn matrix_equals_identity_matrix(world: &mut RayTracerWorld, matrix: String) {
 }
 
 #[then(expr = "determinant\\({word}) = {int}")]
-fn determinant_equals(world: &mut RayTracerWorld, matrix: String, determinant: f32) {
+fn determinant_equals(world: &mut RayTracerWorld, matrix: String, determinant: f64) {
     match world.get_element(&matrix) {
         ElementType::Matrix2x2(matrix) => assert_eq!(matrix.determinant(), determinant),
         ElementType::Matrix3x3(matrix) => assert_eq!(matrix.determinant(), determinant),
@@ -250,7 +250,7 @@ fn minor_equals(
     matrix: String,
     row_idx: usize,
     col_idx: usize,
-    minor_value: f32,
+    minor_value: f64,
 ) {
     match world.get_element(&matrix) {
         ElementType::Matrix3x3(matrix) => assert_eq!(matrix.minor(row_idx, col_idx), minor_value),
@@ -267,7 +267,7 @@ fn cofactor_equals(
     matrix: String,
     row_idx: usize,
     col_idx: usize,
-    cofactor_value: f32,
+    cofactor_value: f64,
 ) {
     match world.get_element(&matrix) {
         ElementType::Matrix2x2(_) => panic!("Not supported"),
@@ -306,8 +306,8 @@ fn value_in_matrix_equals_fraction(
     matrix: String,
     row_idx: usize,
     col_idx: usize,
-    numerator: f32,
-    denominator: f32,
+    numerator: f64,
+    denominator: f64,
 ) {
     let result = numerator / denominator;
 
@@ -365,13 +365,13 @@ fn matrix_multiplied_by_inverse_of_matrix_equals_matrix(
 fn get_matrix<const ROW_COUNT: usize, const COL_COUNT: usize>(
     step: &Step,
 ) -> Matrix<ROW_COUNT, COL_COUNT> {
-    let mut data = Vec::<[f32; COL_COUNT]>::with_capacity(ROW_COUNT);
+    let mut data = Vec::<[f64; COL_COUNT]>::with_capacity(ROW_COUNT);
     let table = step.table.as_ref().unwrap();
     for row_value in table.rows.iter().map(|row_values| {
         row_values
             .iter()
-            .map(|v| v.parse::<f32>().unwrap())
-            .collect::<Vec<f32>>()
+            .map(|v| v.parse::<f64>().unwrap())
+            .collect::<Vec<f64>>()
     }) {
         data.push(row_value.try_into().unwrap());
     }
@@ -390,9 +390,9 @@ fn get_matrix_size(step: &Step) -> usize {
 fn transformation_equals_scaling(
     world: &mut RayTracerWorld,
     transformation: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let actual = world.get_matrix4x4(&transformation);
     let expected = Matrix::new_scaling(x, y, z);
@@ -404,9 +404,9 @@ fn transformation_equals_scaling(
 fn transformation_equals_translation(
     world: &mut RayTracerWorld,
     transformation: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let actual = world.get_matrix4x4(&transformation);
     let expected = Matrix::new_translation(x, y, z);

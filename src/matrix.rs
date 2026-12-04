@@ -7,7 +7,7 @@ use std::ops::Mul;
 
 #[derive(Clone, Copy)]
 pub struct Matrix<const ROW_COUNT: usize, const COL_COUNT: usize> {
-    pub data: [[f32; COL_COUNT]; ROW_COUNT],
+    pub data: [[f64; COL_COUNT]; ROW_COUNT],
 }
 
 impl<const ROW_COUNT: usize, const COL_COUNT: usize> Debug for Matrix<ROW_COUNT, COL_COUNT> {
@@ -31,7 +31,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> fmt::Display for Matrix<ROW
 
 impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT> {
     pub fn identity_matrix() -> Matrix<ROW_COUNT, COL_COUNT> {
-        let mut data: [[f32; COL_COUNT]; ROW_COUNT] = [[0.0; COL_COUNT]; ROW_COUNT];
+        let mut data: [[f64; COL_COUNT]; ROW_COUNT] = [[0.0; COL_COUNT]; ROW_COUNT];
         (0..ROW_COUNT).for_each(|i| {
             data[i][i] = 1.0;
         });
@@ -39,7 +39,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
         Matrix { data }
     }
 
-    pub fn new_translation(x: f32, y: f32, z: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn new_translation(x: f64, y: f64, z: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut result = Matrix::identity_matrix();
         result.data[0][3] += x;
         result.data[1][3] += y;
@@ -47,7 +47,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
         result
     }
 
-    pub fn new_scaling(x: f32, y: f32, z: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn new_scaling(x: f64, y: f64, z: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut result = Matrix::identity_matrix();
         result.data[0][0] *= x;
         result.data[1][1] *= y;
@@ -55,7 +55,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
         result
     }
 
-    pub fn new_rotation_x(radians: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn new_rotation_x(radians: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut result = Matrix::identity_matrix();
         result.data[1][1] = radians.cos();
         result.data[1][2] = -radians.sin();
@@ -64,7 +64,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
         result
     }
 
-    pub fn new_rotation_y(radians: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn new_rotation_y(radians: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut result = Matrix::identity_matrix();
         result.data[0][0] = radians.cos();
         result.data[0][2] = radians.sin();
@@ -73,7 +73,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
         result
     }
 
-    pub fn new_rotation_z(radians: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn new_rotation_z(radians: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut result = Matrix::identity_matrix();
         result.data[0][0] = radians.cos();
         result.data[0][1] = -radians.sin();
@@ -83,12 +83,12 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
     }
 
     pub fn new_shearing(
-        xy: f32,
-        xz: f32,
-        yx: f32,
-        yz: f32,
-        zx: f32,
-        zy: f32,
+        xy: f64,
+        xz: f64,
+        yx: f64,
+        yz: f64,
+        zx: f64,
+        zy: f64,
     ) -> Matrix<ROW_COUNT, COL_COUNT> {
         let mut result = Matrix::identity_matrix();
         result.data[0][1] = xy;
@@ -114,13 +114,13 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
         row_idx: usize,
         col_idx: usize,
     ) -> Matrix<{ ROW_COUNT - 1 }, { COL_COUNT - 1 }> {
-        let data: [[f32; COL_COUNT - 1]; ROW_COUNT - 1] = self
+        let data: [[f64; COL_COUNT - 1]; ROW_COUNT - 1] = self
             .data
             .iter()
             .enumerate()
             .filter(|(idx, _)| idx != &row_idx)
             .map(|(_, row)| {
-                let filtered_row: Vec<f32> = row
+                let filtered_row: Vec<f64> = row
                     .iter()
                     .enumerate()
                     .filter(|(idx, _)| idx != &col_idx)
@@ -128,18 +128,18 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
                     .collect();
                 filtered_row.try_into().unwrap()
             })
-            .collect::<Vec<[f32; COL_COUNT - 1]>>()
+            .collect::<Vec<[f64; COL_COUNT - 1]>>()
             .try_into()
             .unwrap();
 
         Matrix { data }
     }
 
-    fn get_column(&self, col_idx: usize) -> [f32; COL_COUNT] {
+    fn get_column(&self, col_idx: usize) -> [f64; COL_COUNT] {
         self.data
             .iter()
-            .map(|row: &[f32; COL_COUNT]| row[col_idx])
-            .collect::<Vec<f32>>()
+            .map(|row: &[f64; COL_COUNT]| row[col_idx])
+            .collect::<Vec<f64>>()
             .try_into()
             .unwrap()
     }
@@ -147,39 +147,39 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
     // A matrix multiplication actually applies the transformations in reverse order (eg: rotation * translation => the translation will be applied FIRST and then the rotation)
     // Meaning if we want to apply the translate function on an existing matrix, we need to apply it first in the multiplication
     // This comment is obviously true for all the following functions (scale, rotate_x, rotate_y, rotate_z, and shear)
-    pub fn translate(&self, x: f32, y: f32, z: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn translate(&self, x: f64, y: f64, z: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let translation = Matrix::new_translation(x, y, z);
         &translation * self
     }
 
-    pub fn scale(&self, x: f32, y: f32, z: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn scale(&self, x: f64, y: f64, z: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let scaling = Matrix::new_scaling(x, y, z);
         &scaling * self
     }
 
-    pub fn rotate_x(&self, radians: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn rotate_x(&self, radians: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let rotation_x = Matrix::new_rotation_x(radians);
         &rotation_x * self
     }
 
-    pub fn rotate_y(&self, radians: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn rotate_y(&self, radians: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let rotation_y = Matrix::new_rotation_y(radians);
         &rotation_y * self
     }
 
-    pub fn rotate_z(&self, radians: f32) -> Matrix<ROW_COUNT, COL_COUNT> {
+    pub fn rotate_z(&self, radians: f64) -> Matrix<ROW_COUNT, COL_COUNT> {
         let rotation_z = Matrix::new_rotation_z(radians);
         &rotation_z * self
     }
 
     pub fn shear(
         &self,
-        xy: f32,
-        xz: f32,
-        yx: f32,
-        yz: f32,
-        zx: f32,
-        zy: f32,
+        xy: f64,
+        xz: f64,
+        yx: f64,
+        yz: f64,
+        zx: f64,
+        zy: f64,
     ) -> Matrix<ROW_COUNT, COL_COUNT> {
         let shear = Matrix::new_shearing(xy, xz, yx, yz, zx, zy);
         &shear * self
@@ -187,7 +187,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Matrix<ROW_COUNT, COL_COUNT
 }
 
 impl Matrix<2, 2> {
-    pub fn determinant(&self) -> f32 {
+    pub fn determinant(&self) -> f64 {
         self.data[0][0] * self.data[1][1] - self.data[0][1] * self.data[1][0]
     }
 
@@ -202,7 +202,7 @@ impl Matrix<2, 2> {
   [ 4 ]    [ 4 ];
 )]
 impl Matrix<row_count, col_count> {
-    pub fn determinant(&self) -> f32 {
+    pub fn determinant(&self) -> f64 {
         let row_idx = 0; // we take any row or column, it doesn't really matter
         self.data[row_idx]
             .iter()
@@ -212,14 +212,14 @@ impl Matrix<row_count, col_count> {
             })
     }
 
-    pub fn minor(&self, row_idx: usize, col_idx: usize) -> f32 {
+    pub fn minor(&self, row_idx: usize, col_idx: usize) -> f64 {
         let submatrix = self.submatrix(row_idx, col_idx);
         submatrix.determinant()
     }
 
-    pub fn cofactor(&self, row_idx: usize, col_idx: usize) -> f32 {
+    pub fn cofactor(&self, row_idx: usize, col_idx: usize) -> f64 {
         let minor = self.minor(row_idx, col_idx);
-        (-1i32).pow((row_idx + col_idx) as u32) as f32 * minor
+        (-1i32).pow((row_idx + col_idx) as u32) as f64 * minor
     }
 
     pub fn is_invertible(&self) -> bool {
@@ -231,7 +231,7 @@ impl Matrix<row_count, col_count> {
             return Err("Matrix is not revertible".to_string());
         }
 
-        let data: [[f32; row_count]; col_count] = self
+        let data: [[f64; row_count]; col_count] = self
             .data
             .iter()
             .enumerate()
@@ -239,11 +239,11 @@ impl Matrix<row_count, col_count> {
                 row.iter()
                     .enumerate()
                     .map(|(col_idx, _)| self.cofactor(row_idx, col_idx) / self.determinant())
-                    .collect::<Vec<f32>>()
+                    .collect::<Vec<f64>>()
                     .try_into()
                     .unwrap()
             })
-            .collect::<Vec<[f32; row_count]>>()
+            .collect::<Vec<[f64; row_count]>>()
             .try_into()
             .unwrap();
 
@@ -304,7 +304,7 @@ impl<const ROW_COUNT: usize, const COL_COUNT: usize> Mul<&Matrix<ROW_COUNT, COL_
     type Output = Matrix<ROW_COUNT, COL_COUNT>;
 
     fn mul(self, rhs: &Matrix<ROW_COUNT, COL_COUNT>) -> Self::Output {
-        let mut data: [[f32; COL_COUNT]; ROW_COUNT] = self.data;
+        let mut data: [[f64; COL_COUNT]; ROW_COUNT] = self.data;
         for row_idx in 0..ROW_COUNT {
             for col_idx in 0..COL_COUNT {
                 data[row_idx][col_idx] = (0..ROW_COUNT).fold(0.0, |acc, idx| {

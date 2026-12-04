@@ -4,8 +4,8 @@ use crate::Point;
 use crate::PointLight;
 use crate::float::float_equals;
 use crate::impl_display_for_tuple;
-use crate::impl_div_f32_for_tuple;
-use crate::impl_mul_f32_for_tuple;
+use crate::impl_div_f64_for_tuple;
+use crate::impl_mul_f64_for_tuple;
 use crate::impl_mul_for_tuple;
 use crate::impl_neg_for_tuple;
 use crate::impl_sub_for_tuple;
@@ -15,14 +15,14 @@ use std::ops::{Add, Div, Mul, Neg, Sub};
 
 #[derive(Debug, Clone, Copy)]
 pub struct Color {
-    x: f32,
-    y: f32,
-    z: f32,
-    w: f32,
+    x: f64,
+    y: f64,
+    z: f64,
+    w: f64,
 }
 
 impl Color {
-    pub fn new_color(red: f32, green: f32, blue: f32) -> Color {
+    pub fn new_color(red: f64, green: f64, blue: f64) -> Color {
         Color {
             x: red,
             y: green,
@@ -107,19 +107,19 @@ impl Color {
 }
 
 impl Tuple for Color {
-    fn x(&self) -> f32 {
+    fn x(&self) -> f64 {
         self.x
     }
-    fn y(&self) -> f32 {
+    fn y(&self) -> f64 {
         self.y
     }
-    fn z(&self) -> f32 {
+    fn z(&self) -> f64 {
         self.z
     }
-    fn w(&self) -> f32 {
+    fn w(&self) -> f64 {
         self.w
     }
-    fn new(x: f32, y: f32, z: f32, w: f32) -> Self {
+    fn new(x: f64, y: f64, z: f64, w: f64) -> Self {
         Self { x, y, z, w }
     }
 }
@@ -164,6 +164,6 @@ impl PartialEq for Color {
 impl_display_for_tuple!(Color);
 impl_sub_for_tuple!(Color);
 impl_neg_for_tuple!(Color);
-impl_mul_f32_for_tuple!(Color);
+impl_mul_f64_for_tuple!(Color);
 impl_mul_for_tuple!(Color);
-impl_div_f32_for_tuple!(Color);
+impl_div_f64_for_tuple!(Color);

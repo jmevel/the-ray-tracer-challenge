@@ -9,14 +9,14 @@ use crate::steps::ray_tracer_world::RayTracerWorld;
 fn vector_is_vector(
     world: &mut RayTracerWorld,
     vector_name: String,
-    x: f32,
-    y_numerator: f32,
-    y_denominator: f32,
-    z_numerator: f32,
-    z_denominator: f32,
+    x: f64,
+    y_numerator: f64,
+    y_denominator: f64,
+    z_numerator: f64,
+    z_denominator: f64,
 ) {
-    let y = f32::sqrt(y_numerator) / y_denominator;
-    let z = -f32::sqrt(z_numerator) / z_denominator;
+    let y = f64::sqrt(y_numerator) / y_denominator;
+    let z = -f64::sqrt(z_numerator) / z_denominator;
     let vector = Vector::new_vector(x, y, z);
     world.add_vector(vector_name, vector);
 }
@@ -25,14 +25,14 @@ fn vector_is_vector(
 fn vector_is_vector2(
     world: &mut RayTracerWorld,
     vector_name: String,
-    x: f32,
-    y_numerator: f32,
-    y_denominator: f32,
-    z_numerator: f32,
-    z_denominator: f32,
+    x: f64,
+    y_numerator: f64,
+    y_denominator: f64,
+    z_numerator: f64,
+    z_denominator: f64,
 ) {
-    let y = -f32::sqrt(y_numerator) / y_denominator;
-    let z = -f32::sqrt(z_numerator) / z_denominator;
+    let y = -f64::sqrt(y_numerator) / y_denominator;
+    let z = -f64::sqrt(z_numerator) / z_denominator;
     let vector = Vector::new_vector(x, y, z);
     world.add_vector(vector_name, vector);
 }
@@ -53,7 +53,7 @@ fn vector_is_reflect_of_vector_and_vector(
 #[then(
     regex = r"^(\w+) = vector\(([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?)\)$"
 )]
-fn vector_equals_vector(world: &mut RayTracerWorld, vector: String, x: f32, y: f32, z: f32) {
+fn vector_equals_vector(world: &mut RayTracerWorld, vector: String, x: f64, y: f64, z: f64) {
     let actual = world.get_vector(&vector);
     let expected = Vector::new_vector(x, y, z);
     assert_eq!(actual, &expected);
@@ -64,16 +64,16 @@ fn vector_equals_vector(world: &mut RayTracerWorld, vector: String, x: f32, y: f
 fn vector_equals_vector2(
     world: &mut RayTracerWorld,
     vector: String,
-    x_numerator: f32,
-    x_denominator: f32,
-    y_numerator: f32,
-    y_denominator: f32,
-    z_numerator: f32,
-    z_denominator: f32,
+    x_numerator: f64,
+    x_denominator: f64,
+    y_numerator: f64,
+    y_denominator: f64,
+    z_numerator: f64,
+    z_denominator: f64,
 ) {
-    let x = f32::sqrt(x_numerator) / x_denominator;
-    let y = f32::sqrt(y_numerator) / y_denominator;
-    let z = f32::sqrt(z_numerator) / z_denominator;
+    let x = f64::sqrt(x_numerator) / x_denominator;
+    let y = f64::sqrt(y_numerator) / y_denominator;
+    let z = f64::sqrt(z_numerator) / z_denominator;
     vector_equals_vector(world, vector, x, y, z);
 }
 
@@ -100,14 +100,14 @@ fn is_not_a_vector(world: &mut RayTracerWorld, tuple: String) {
 }
 
 #[then(expr = "magnitude\\({word}) = {float}")]
-fn magnitude_equals_float(world: &mut RayTracerWorld, tuple: String, expected: f32) {
+fn magnitude_equals_float(world: &mut RayTracerWorld, tuple: String, expected: f64) {
     let tuple = world.get_vector(&tuple);
 
     assert!(float_equals(&tuple.magnitude(), &expected));
 }
 
 #[then(expr = "magnitude\\({word}) = √{float}")]
-fn magnitude_equals_squareroot_float(world: &mut RayTracerWorld, tuple: String, expected: f32) {
+fn magnitude_equals_squareroot_float(world: &mut RayTracerWorld, tuple: String, expected: f64) {
     let expected = expected.sqrt();
     let tuple = world.get_vector(&tuple);
 
@@ -115,7 +115,7 @@ fn magnitude_equals_squareroot_float(world: &mut RayTracerWorld, tuple: String, 
 }
 
 #[then(expr = "normalize\\({word}) = vector\\({float}, {float}, {float})")]
-fn normalize_equals_vector(world: &mut RayTracerWorld, tuple: String, x: f32, y: f32, z: f32) {
+fn normalize_equals_vector(world: &mut RayTracerWorld, tuple: String, x: f64, y: f64, z: f64) {
     let expected = Vector::new_vector(x, y, z);
     let tuple = world.get_vector(&tuple);
 
@@ -126,9 +126,9 @@ fn normalize_equals_vector(world: &mut RayTracerWorld, tuple: String, x: f32, y:
 fn normalize_equals_approximately_vector(
     world: &mut RayTracerWorld,
     tuple: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     normalize_equals_vector(world, tuple, x, y, z);
 }
@@ -138,7 +138,7 @@ fn dot_two_vectors_equals(
     world: &mut RayTracerWorld,
     vector1: String,
     vector2: String,
-    expected: f32,
+    expected: f64,
 ) {
     let vector1 = world.get_vector(&vector1);
     let vector2 = world.get_vector(&vector2);
@@ -151,9 +151,9 @@ fn cross_two_vectors_equals_vector(
     world: &mut RayTracerWorld,
     vector1: String,
     vector2: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let vector1 = world.get_vector(&vector1);
     let vector2 = world.get_vector(&vector2);

@@ -26,9 +26,9 @@ fn convert_to_ppm(world: &mut RayTracerWorld, ppm: String, canvas: String) {
 fn every_pixel_of_canvas_is_set_to_color(
     world: &mut RayTracerWorld,
     canvas_name: String,
-    red: f32,
-    green: f32,
-    blue: f32,
+    red: f64,
+    green: f64,
+    blue: f64,
 ) {
     let color = Color::new_color(red, green, blue);
     let canvas = world.get_mut_canvas(&canvas_name);
@@ -49,9 +49,9 @@ fn height_equal(world: &mut RayTracerWorld, canvas: String, height: usize) {
 fn every_pixel_of_canvas_is_color(
     world: &mut RayTracerWorld,
     canvas: String,
-    red: f32,
-    green: f32,
-    blue: f32,
+    red: f64,
+    green: f64,
+    blue: f64,
 ) {
     let black = Color::new_color(red, green, blue);
     let canvas_pixels = world.get_canvas(&canvas).pixels();
@@ -76,9 +76,9 @@ fn pixel_at2(
     canvas: String,
     x: usize,
     y: usize,
-    red: f32,
-    green: f32,
-    blue: f32,
+    red: f64,
+    green: f64,
+    blue: f64,
 ) {
     let expected = Color::new_color(red, green, blue);
     assert_eq!(

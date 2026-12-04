@@ -16,21 +16,21 @@ fn boolean_is(world: &mut RayTracerWorld, boolean_name: String, value: bool) {
 
 // material.ambient ← 1.0
 #[given(regex = r"^(\w+)\.ambient ← ([+-]?\d+(?:\.\d+)?)$")]
-fn ambient_of_material_is_value(world: &mut RayTracerWorld, material: String, value: f32) {
+fn ambient_of_material_is_value(world: &mut RayTracerWorld, material: String, value: f64) {
     let material = world.get_mut_material(&material);
     material.ambient = ReflectionValue::new(value);
 }
 
 // material.specular ← 1.0
 #[given(regex = r"^(\w+)\.specular ← ([+-]?\d+(?:\.\d+)?)$")]
-fn specular_of_material_is_value(world: &mut RayTracerWorld, material: String, value: f32) {
+fn specular_of_material_is_value(world: &mut RayTracerWorld, material: String, value: f64) {
     let material = world.get_mut_material(&material);
     material.specular = ReflectionValue::new(value);
 }
 
 // material.diffuse ← 1.0
 #[given(regex = r"^(\w+)\.diffuse ← ([+-]?\d+(?:\.\d+)?)$")]
-fn diffuse_of_material_is_value(world: &mut RayTracerWorld, material: String, value: f32) {
+fn diffuse_of_material_is_value(world: &mut RayTracerWorld, material: String, value: f64) {
     let material = world.get_mut_material(&material);
     material.diffuse = ReflectionValue::new(value);
 }
@@ -39,7 +39,7 @@ fn diffuse_of_material_is_value(world: &mut RayTracerWorld, material: String, va
 fn ambient_of_element_material_is_value(
     world: &mut RayTracerWorld,
     element_name: String,
-    value: f32,
+    value: f64,
 ) {
     let (parent_name, uuid) = match world.get_element(&element_name) {
         // values are cloned (becoming owned values instead of references) so the immutable borrow of 'world' can end
@@ -71,12 +71,12 @@ fn ambient_of_element_material_is_value(
 fn material_pattern_is_stripe_pattern(
     world: &mut RayTracerWorld,
     material: String,
-    color1_red: f32,
-    color1_green: f32,
-    color1_blue: f32,
-    color2_red: f32,
-    color2_green: f32,
-    color2_blue: f32,
+    color1_red: f64,
+    color1_green: f64,
+    color1_blue: f64,
+    color2_red: f64,
+    color2_green: f64,
+    color2_blue: f64,
 ) {
     let material = world.get_mut_material(&material);
     material.pattern = Some(Pattern::SripePattern(StripePattern::new(
@@ -95,9 +95,9 @@ fn material_equals_default_material(world: &mut RayTracerWorld, material: String
 fn color_of_material_equals_color(
     world: &mut RayTracerWorld,
     material: String,
-    red: f32,
-    green: f32,
-    blue: f32,
+    red: f64,
+    green: f64,
+    blue: f64,
 ) {
     let expected = Color::new_color(red, green, blue);
     let material = world.get_material(&material);
@@ -105,25 +105,25 @@ fn color_of_material_equals_color(
 }
 
 #[then(expr = "{word}.ambient = {float}")]
-fn ambient_of_material_equal_value(world: &mut RayTracerWorld, material: String, value: f32) {
+fn ambient_of_material_equal_value(world: &mut RayTracerWorld, material: String, value: f64) {
     let material = world.get_material(&material);
     assert_eq!(*material.ambient, value);
 }
 
 #[then(expr = "{word}.diffuse = {float}")]
-fn diffuse_of_material_equal_value(world: &mut RayTracerWorld, material: String, value: f32) {
+fn diffuse_of_material_equal_value(world: &mut RayTracerWorld, material: String, value: f64) {
     let material = world.get_material(&material);
     assert_eq!(*material.diffuse, value);
 }
 
 #[then(expr = "{word}.specular = {float}")]
-fn specular_of_material_equal_value(world: &mut RayTracerWorld, material: String, value: f32) {
+fn specular_of_material_equal_value(world: &mut RayTracerWorld, material: String, value: f64) {
     let material = world.get_material(&material);
     assert_eq!(*material.specular, value);
 }
 
 #[then(expr = "{word}.shininess = {float}")]
-fn shininess_of_material_equal_value(world: &mut RayTracerWorld, material: String, value: f32) {
+fn shininess_of_material_equal_value(world: &mut RayTracerWorld, material: String, value: f64) {
     let material = world.get_material(&material);
     assert_eq!(material.shininess, value);
 }
@@ -132,7 +132,7 @@ fn shininess_of_material_equal_value(world: &mut RayTracerWorld, material: Strin
 #[then(
     regex = r"^(\w+) = color\(([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?)\)$"
 )]
-fn color_equals_color(world: &mut RayTracerWorld, color: String, red: f32, green: f32, blue: f32) {
+fn color_equals_color(world: &mut RayTracerWorld, color: String, red: f64, green: f64, blue: f64) {
     let actual = world.get_color(&color);
     let expected = Color::new_color(red, green, blue);
     assert_eq!(actual, &expected);

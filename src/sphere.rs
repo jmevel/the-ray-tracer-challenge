@@ -10,8 +10,8 @@ pub struct Sphere {
 }
 
 impl Sphere {
-    const DEFAULT_RADIUS: f32 = 1.0;
-    const QUADRATIC_DISCRIMANT_FACTOR: f32 = 4.0; // https://en.wikipedia.org/wiki/Discriminant
+    const DEFAULT_RADIUS: f64 = 1.0;
+    const QUADRATIC_DISCRIMANT_FACTOR: f64 = 4.0; // https://en.wikipedia.org/wiki/Discriminant
 
     pub fn new(transformation: Option<Matrix<4, 4>>, material: Option<Material>) -> Self {
         Self {

@@ -86,8 +86,8 @@ impl Canvas {
         ppm
     }
 
-    fn scale_color(&self, color: f32) -> u32 {
-        cmp::min((color * self.max_color_value as f32).round() as u32, 255)
+    fn scale_color(&self, color: f64) -> u32 {
+        cmp::min((color * self.max_color_value as f64).round() as u32, 255)
     }
 }
 

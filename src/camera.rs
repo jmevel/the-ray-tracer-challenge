@@ -4,28 +4,28 @@ use crate::{Canvas, Matrix, Point, Ray, World};
 pub struct Camera {
     hsize: usize,
     vsize: usize,
-    field_of_view: f32,
+    field_of_view: f64,
     pub transform: Matrix<4, 4>,
-    half_width: f32,
-    half_height: f32,
-    pixel_size: f32,
+    half_width: f64,
+    half_height: f64,
+    pixel_size: f64,
 }
 
 impl Camera {
     pub fn new(
         hsize: usize,
         vsize: usize,
-        field_of_view: f32,
+        field_of_view: f64,
         transform: Option<Matrix<4, 4>>,
     ) -> Self {
-        let half_view = f32::tan(field_of_view / 2.0);
-        let aspect = hsize as f32 / vsize as f32;
+        let half_view = f64::tan(field_of_view / 2.0);
+        let aspect = hsize as f64 / vsize as f64;
         let (half_width, half_height) = if aspect >= 1.0 {
             (half_view, half_view / aspect)
         } else {
             (half_view * aspect, half_view)
         };
-        let pixel_size = (half_width * 2.0) / hsize as f32;
+        let pixel_size = (half_width * 2.0) / hsize as f64;
 
         Self {
             hsize,
@@ -49,7 +49,7 @@ impl Camera {
         self.vsize
     }
 
-    pub fn field_of_view(&self) -> f32 {
+    pub fn field_of_view(&self) -> f64 {
         self.field_of_view
     }
 
@@ -57,22 +57,22 @@ impl Camera {
         &self.transform
     }
 
-    pub fn half_width(&self) -> f32 {
+    pub fn half_width(&self) -> f64 {
         self.half_width
     }
 
-    pub fn half_height(&self) -> f32 {
+    pub fn half_height(&self) -> f64 {
         self.half_height
     }
 
-    pub fn pixel_size(&self) -> f32 {
+    pub fn pixel_size(&self) -> f64 {
         self.pixel_size
     }
 
     pub fn ray_for_pixel(&self, pixel_x: usize, pixel_y: usize) -> Ray {
         // The offset from the edge of the camera to the pixel's center
-        let offset_x = (pixel_x as f32 + 0.5) * self.pixel_size();
-        let offset_y = (pixel_y as f32 + 0.5) * self.pixel_size();
+        let offset_x = (pixel_x as f64 + 0.5) * self.pixel_size();
+        let offset_y = (pixel_y as f64 + 0.5) * self.pixel_size();
 
         // The untransformed coordinates of the pixel in world space
         // REMINDER: unlike the book using the -Z convention, in this project the camera looks toward +Z, so +X is to the right

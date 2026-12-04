@@ -1,4 +1,4 @@
-use std::f32;
+use std::f64;
 
 use cucumber::{gherkin::Step, given};
 use the_ray_tracer_challenge::{Color, Material, Matrix, ReflectionValue, Shape, Sphere};
@@ -13,14 +13,14 @@ fn sphere_is(world: &mut RayTracerWorld, sphere_name: String) {
 
 #[given(expr = "{word} ← sphere\\() with:")]
 fn sphere_is_sphere_with(world: &mut RayTracerWorld, sphere_name: String, step: &Step) {
-    let trim_f32_tuple = |transform_type: &str, field_value: &str| {
+    let trim_f64_tuple = |transform_type: &str, field_value: &str| {
         field_value
             .trim_start_matches(transform_type)
             .trim_matches('(')
             .trim_matches(')')
             .split(',')
-            .map(|s| s.trim().parse::<f32>().unwrap())
-            .collect::<Vec<f32>>()
+            .map(|s| s.trim().parse::<f64>().unwrap())
+            .collect::<Vec<f64>>()
     };
 
     if let Some(table) = step.table.as_ref() {
@@ -33,17 +33,17 @@ fn sphere_is_sphere_with(world: &mut RayTracerWorld, sphere_name: String, step: 
                 obj if obj.starts_with("material") => {
                     match obj {
                         field_name if field_name.ends_with("color") => {
-                            let color_values = trim_f32_tuple("color", field_value);
+                            let color_values = trim_f64_tuple("color", field_value);
                             material.color =
                                 Color::new_color(color_values[0], color_values[1], color_values[2]);
                         }
                         field_name if field_name.ends_with("diffuse") => {
                             material.diffuse =
-                                ReflectionValue::new(field_value.parse::<f32>().unwrap());
+                                ReflectionValue::new(field_value.parse::<f64>().unwrap());
                         }
                         field_name if field_name.ends_with("specular") => {
                             material.specular =
-                                ReflectionValue::new(field_value.parse::<f32>().unwrap());
+                                ReflectionValue::new(field_value.parse::<f64>().unwrap());
                         }
                         _ => panic!("Not implemented"),
                     }
@@ -52,7 +52,7 @@ fn sphere_is_sphere_with(world: &mut RayTracerWorld, sphere_name: String, step: 
                 obj if obj.starts_with("transform") => {
                     match field_value {
                         transform_type if transform_type.starts_with("scaling") => {
-                            let scaling_values = trim_f32_tuple("scaling", field_value);
+                            let scaling_values = trim_f64_tuple("scaling", field_value);
                             transform = transform.scale(
                                 scaling_values[0],
                                 scaling_values[1],
@@ -60,7 +60,7 @@ fn sphere_is_sphere_with(world: &mut RayTracerWorld, sphere_name: String, step: 
                             );
                         }
                         transform_type if transform_type.starts_with("translation") => {
-                            let translation_values = trim_f32_tuple("translation", field_value);
+                            let translation_values = trim_f64_tuple("translation", field_value);
                             transform = transform.translate(
                                 translation_values[0],
                                 translation_values[1],

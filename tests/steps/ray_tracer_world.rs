@@ -17,7 +17,7 @@ pub struct RayTracerWorld {
 pub enum ElementType {
     Integer(usize),
     Boolean(bool),
-    Float(f32),
+    Float(f64),
     Canvas(Canvas),
     Point(Point),
     Color(Color),
@@ -92,11 +92,11 @@ impl RayTracerWorld {
         *value
     }
 
-    pub fn add_float(&mut self, float_name: String, value: f32) {
+    pub fn add_float(&mut self, float_name: String, value: f64) {
         self.elements.insert(float_name, ElementType::Float(value));
     }
 
-    pub fn get_float(&self, float: &str) -> f32 {
+    pub fn get_float(&self, float: &str) -> f64 {
         let ElementType::Float(value) = self
             .elements
             .get(float)

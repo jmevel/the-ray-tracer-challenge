@@ -21,9 +21,9 @@ fn computations_is_prepare_computations_result(
 fn computations_normalv_equals_vector(
     world: &mut RayTracerWorld,
     computations: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let computations = world.get_computations(&computations);
     let expected = Vector::new_vector(x, y, z);
@@ -35,9 +35,9 @@ fn computations_normalv_equals_vector(
 fn computations_eyev_equals_vector(
     world: &mut RayTracerWorld,
     computations: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let computations = world.get_computations(&computations);
     let expected = Vector::new_vector(x, y, z);
@@ -49,9 +49,9 @@ fn computations_eyev_equals_vector(
 fn computations_point_equals_point(
     world: &mut RayTracerWorld,
     computations: String,
-    x: f32,
-    y: f32,
-    z: f32,
+    x: f64,
+    y: f64,
+    z: f64,
 ) {
     let computations = world.get_computations(&computations);
     let expected = Point::new_point(x, y, z);

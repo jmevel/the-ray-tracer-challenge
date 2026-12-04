@@ -4,16 +4,16 @@ use crate::Shape;
 
 #[derive(Debug, Clone)]
 pub struct Intersection {
-    t: f32,
+    t: f64,
     shape: Shape,
 }
 
 impl Intersection {
-    pub fn new(t: f32, shape: Shape) -> Self {
+    pub fn new(t: f64, shape: Shape) -> Self {
         Self { t, shape }
     }
 
-    pub fn t(&self) -> &f32 {
+    pub fn t(&self) -> &f64 {
         &self.t
     }
 

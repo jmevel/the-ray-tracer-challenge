@@ -1,4 +1,4 @@
-use std::{f32, fs, thread};
+use std::{f64, fs, thread};
 
 use the_ray_tracer_challenge::{Canvas, Color, Matrix, Point, Ray, Sphere};
 
@@ -29,7 +29,7 @@ pub fn putting_it_together() {
 
     // shrinked and rotated
     let shrink_and_rotate_tread = thread::spawn(move || {
-        let transformation = Matrix::new_scaling(0.5, 1.0, 1.0).rotate_z(f32::consts::PI / 4.0);
+        let transformation = Matrix::new_scaling(0.5, 1.0, 1.0).rotate_z(f64::consts::PI / 4.0);
         show_sphere_shadow_on_a_wall(Some(transformation), "chapter5_shrinked_and_rotated");
         println!("shrinked and rotated finished");
     });
@@ -60,7 +60,7 @@ fn show_sphere_shadow_on_a_wall(transformation: Option<Matrix<4, 4>>, file_name:
     let mut canvas = Canvas::new(canvas_pixels, canvas_pixels, None);
 
     // size of a single pixel (in world space unit)
-    let pixel_size = wall_size / canvas_pixels as f32;
+    let pixel_size = wall_size / canvas_pixels as f64;
 
     // since the wall is centered at origin (because the sphere is at the origin)
     // it means that 'half' describes the minimum and maximum x and y coordinates of the wall
@@ -72,12 +72,12 @@ fn show_sphere_shadow_on_a_wall(transformation: Option<Matrix<4, 4>>, file_name:
     // for each row of pixels in the canvas
     for y in 0..canvas_pixels {
         // computation of the world y coordinate (top = +half, bottom = -half)
-        let world_y = half - pixel_size * y as f32;
+        let world_y = half - pixel_size * y as f64;
 
         // for each pizel in the row
         for x in 0..canvas_pixels {
             //computation of the world x coordinate (left = -half, right = half)
-            let world_x = -half + pixel_size * x as f32;
+            let world_x = -half + pixel_size * x as f64;
 
             // point on the wall that the ray will target
             let position = Point::new_point(world_x, world_y, wall_z);

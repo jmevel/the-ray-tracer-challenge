@@ -11,12 +11,12 @@ use crate::steps::ray_tracer_world::RayTracerWorld;
 fn point_light_is(
     world: &mut RayTracerWorld,
     point_light_name: String,
-    x: f32,
-    y: f32,
-    z: f32,
-    red: f32,
-    green: f32,
-    blue: f32,
+    x: f64,
+    y: f64,
+    z: f64,
+    red: f64,
+    green: f64,
+    blue: f64,
 ) {
     let position = Point::new_point(x, y, z);
     let color = Color::new_color(red, green, blue);

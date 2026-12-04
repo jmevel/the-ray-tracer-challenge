@@ -2,8 +2,8 @@ use crate::Matrix;
 use crate::Tuple;
 use crate::float::float_equals;
 use crate::impl_display_for_tuple;
-use crate::impl_div_f32_for_tuple;
-use crate::impl_mul_f32_for_tuple;
+use crate::impl_div_f64_for_tuple;
+use crate::impl_mul_f64_for_tuple;
 use crate::impl_mul_matrix_for_tuple;
 use crate::impl_neg_for_tuple;
 use crate::impl_partial_eq_for_tuple;
@@ -13,23 +13,23 @@ use std::ops::{Add, Div, Mul, Neg, Sub};
 
 #[derive(Debug, Clone, Copy)]
 pub struct Vector {
-    x: f32,
-    y: f32,
-    z: f32,
-    w: f32,
+    x: f64,
+    y: f64,
+    z: f64,
+    w: f64,
 }
 
 impl Vector {
-    pub fn new_vector(x: f32, y: f32, z: f32) -> Vector {
+    pub fn new_vector(x: f64, y: f64, z: f64) -> Vector {
         Vector { x, y, z, w: 0.0 }
     }
 
-    pub fn with_w(mut self, w: f32) -> Self {
+    pub fn with_w(mut self, w: f64) -> Self {
         self.w = w;
         self
     }
 
-    pub fn magnitude(&self) -> f32 {
+    pub fn magnitude(&self) -> f64 {
         (self
             .x
             .powi(2)
@@ -54,7 +54,7 @@ impl Vector {
         }
     }
 
-    pub fn dot_product(&self, other: &Vector) -> f32 {
+    pub fn dot_product(&self, other: &Vector) -> f64 {
         self.x * other.x + self.y * other.y + self.z * other.z + self.w * other.w
     }
 
@@ -74,19 +74,19 @@ impl Vector {
 }
 
 impl Tuple for Vector {
-    fn x(&self) -> f32 {
+    fn x(&self) -> f64 {
         self.x
     }
-    fn y(&self) -> f32 {
+    fn y(&self) -> f64 {
         self.y
     }
-    fn z(&self) -> f32 {
+    fn z(&self) -> f64 {
         self.z
     }
-    fn w(&self) -> f32 {
+    fn w(&self) -> f64 {
         self.w
     }
-    fn new(x: f32, y: f32, z: f32, w: f32) -> Self {
+    fn new(x: f64, y: f64, z: f64, w: f64) -> Self {
         Self { x, y, z, w }
     }
 }
@@ -117,6 +117,6 @@ impl_display_for_tuple!(Vector);
 impl_partial_eq_for_tuple!(Vector);
 impl_sub_for_tuple!(Vector);
 impl_neg_for_tuple!(Vector);
-impl_mul_f32_for_tuple!(Vector);
+impl_mul_f64_for_tuple!(Vector);
 impl_mul_matrix_for_tuple!(Vector);
-impl_div_f32_for_tuple!(Vector);
+impl_div_f64_for_tuple!(Vector);

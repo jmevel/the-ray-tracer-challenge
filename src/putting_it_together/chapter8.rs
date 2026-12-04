@@ -1,4 +1,4 @@
-use std::{f32, fs};
+use std::{f64, fs};
 
 use the_ray_tracer_challenge::{
     Camera, Color, Material, Matrix, Point, PointLight, ReflectionValue, Shape, Sphere, Vector,
@@ -22,8 +22,8 @@ pub fn putting_it_together() {
     let left_wall = Sphere::new(
         Some(
             Matrix::new_scaling(10.0, 0.01, 10.0)
-                .rotate_x(f32::consts::PI / 2.0)
-                .rotate_y(-f32::consts::PI / 4.0)
+                .rotate_x(f64::consts::PI / 2.0)
+                .rotate_y(-f64::consts::PI / 4.0)
                 .translate(0.0, 0.0, 5.0),
         ),
         None,
@@ -32,8 +32,8 @@ pub fn putting_it_together() {
     let right_wall = Sphere::new(
         Some(
             Matrix::new_scaling(10.0, 0.01, 10.0)
-                .rotate_x(f32::consts::PI / 2.0)
-                .rotate_y(f32::consts::PI / 4.0)
+                .rotate_x(f64::consts::PI / 2.0)
+                .rotate_y(f64::consts::PI / 4.0)
                 .translate(0.0, 0.0, 5.0),
         ),
         None,
@@ -92,7 +92,7 @@ pub fn putting_it_together() {
     let camera = Camera::new(
         2000,
         1000,
-        f32::consts::PI / 3.0,
+        f64::consts::PI / 3.0,
         Some(Matrix::<4, 4>::view_transform(
             &Point::new_point(0.0, 1.5, -5.0),
             &Point::new_point(0.1, 1.0, 0.0),

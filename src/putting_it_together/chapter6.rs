@@ -15,7 +15,7 @@ pub fn putting_it_together() {
     let mut canvas = Canvas::new(canvas_pixels, canvas_pixels, None);
 
     // size of a single pixel (in world space unit)
-    let pixel_size = wall_size / canvas_pixels as f32;
+    let pixel_size = wall_size / canvas_pixels as f64;
 
     // since the wall is centered at origin (because the sphere is at the origin)
     // it means that 'half' describes the minimum and maximum x and y coordinates of the wall
@@ -35,12 +35,12 @@ pub fn putting_it_together() {
     // for each row of pixels in the canvas
     for y in 0..canvas_pixels {
         // computation of the world y coordinate (top = +half, bottom = -half)
-        let world_y = half - pixel_size * y as f32;
+        let world_y = half - pixel_size * y as f64;
 
         // for each pizel in the row
         for x in 0..canvas_pixels {
             //computation of the world x coordinate (left = -half, right = half)
-            let world_x = -half + pixel_size * x as f32;
+            let world_x = -half + pixel_size * x as f64;
 
             // point on the wall that the ray will target
             let position = Point::new_point(world_x, world_y, wall_z);
